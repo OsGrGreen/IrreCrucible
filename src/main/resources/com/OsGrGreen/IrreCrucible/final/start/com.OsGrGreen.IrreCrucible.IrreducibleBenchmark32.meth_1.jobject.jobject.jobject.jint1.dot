@@ -1,0 +1,71 @@
+digraph G {
+  fontname="Courier"
+  labeldistance=2.0
+  label="
+static jint com.OsGrGreen.IrreCrucible.IrreducibleBenchmark32.meth_1(jobject, jobject, jobject, jint)"
+0 [label=<<FONT FACE="Courier New"><b>rpo#0</b>
+<br align="left"/>Start: 0</FONT>>, shape=box, color="0.000000 0.8 1.0"]
+0 -> 1
+0 -> 12
+1 [label=<<FONT FACE="Courier New"><b>rpo#1</b>
+<br align="left"/>Start: 35</FONT>>, shape=box, color="0.231788 0.8 1.0"]
+1 -> 2
+1 -> 17
+12 [label=<<FONT FACE="Courier New"><b>rpo#12</b>
+<br align="left"/>Start: 90</FONT>>, shape=box, color="0.596026 0.8 1.0"]
+12 -> 13
+12 -> 17
+2 [label=<<FONT FACE="Courier New"><b>rpo#2</b>
+<br align="left"/>Start: 43</FONT>>, shape=box, color="0.284768 0.8 1.0"]
+2 -> 3
+2 -> 12
+17 [label=<<FONT FACE="Courier New"><b>rpo#17</b>
+<br align="left"/>Start: 140</FONT>>, shape=box, color="0.927152 0.8 1.0"]
+3 [label=<<FONT FACE="Courier New"><b>rpo#3</b>
+<br align="left"/>Start: 51</FONT>>, shape=box, color="0.337748 0.8 1.0"]
+3 -> 4
+3 -> 8
+4 [label=<<FONT FACE="Courier New"><b>rpo#4</b>
+<br align="left"/>Start: 57</FONT>>, shape=box, color="0.377483 0.8 1.0"]
+4 -> 5
+4 -> 15
+8 [label=<<FONT FACE="Courier New"><b>rpo#8</b>
+<br align="left"/>Start: 130</FONT>>, shape=box, color="0.860927 0.8 1.0"]
+8 -> 9
+8 -> 10
+5 [label=<<FONT FACE="Courier New"><b>rpo#5</b>
+<br align="left"/>Start: 64</FONT>>, shape=box, color="0.423841 0.8 1.0"]
+5 -> 6
+5 -> 12
+15 [label=<<FONT FACE="Courier New"><b>rpo#15</b>
+<br align="left"/>Start: 121</FONT>>, shape=box, color="0.801325 0.8 1.0"]
+15 -> 16
+15 -> 12
+6 [label=<<FONT FACE="Courier New"><b>rpo#6</b>
+<br align="left"/>Start: 71</FONT>>, shape=box, color="0.470199 0.8 1.0"]
+6 -> 7
+6 -> 10
+7 [label=<<FONT FACE="Courier New"><b>rpo#7</b>
+<br align="left"/>Start: 78</FONT>>, shape=box, color="0.516556 0.8 1.0"]
+7 -> 15
+10 [label=<<FONT FACE="Courier New"><b>rpo#10</b>
+<br align="left"/>Start: 81</FONT>>, shape=box, color="0.536424 0.8 1.0"]
+10 -> 11
+10 -> 15
+11 [label=<<FONT FACE="Courier New"><b>rpo#11</b>
+<br align="left"/>Start: 87</FONT>>, shape=box, color="0.576159 0.8 1.0"]
+11 -> 15
+13 [label=<<FONT FACE="Courier New"><b>rpo#13</b>
+<br align="left"/>Start: 110</FONT>>, shape=box, color="0.728477 0.8 1.0"]
+13 -> 14
+13 -> 17
+14 [label=<<FONT FACE="Courier New"><b>rpo#14</b>
+<br align="left"/>Start: 118</FONT>>, shape=box, color="0.781457 0.8 1.0"]
+14 -> 15
+16 [label=<<FONT FACE="Courier New"><b>rpo#16</b>
+<br align="left"/>Start: 127</FONT>>, shape=box, color="0.841060 0.8 1.0"]
+16 -> 12
+9 [label=<<FONT FACE="Courier New"><b>rpo#9</b>
+<br align="left"/>Start: 137</FONT>>, shape=box, color="0.907285 0.8 1.0"]
+9 -> 10
+}

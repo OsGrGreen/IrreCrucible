@@ -1,0 +1,31 @@
+digraph G {
+  fontname="Courier"
+  labeldistance=2.0
+  label="
+static jint com.OsGrGreen.IrreCrucible.IrreducibleBenchmark20.meth_1(jobject, jobject, jobject, jint, jobject, jint, jobject)"
+0 [label=<<FONT FACE="Courier New"><b>rpo#0</b>
+<br align="left"/>Start: 0</FONT>>, shape=box, color="0.000000 0.8 1.0"]
+0 -> 2
+0 -> 1
+5 [label=<<FONT FACE="Courier New"><b>rpo#5</b>
+<br align="left"/>Start: 58</FONT>>, shape=box, color="0.384106 0.8 1.0"]
+5 -> 2
+5 -> 5
+1 [label=<<FONT FACE="Courier New"><b>rpo#1</b>
+<br align="left"/>Start: 58</FONT>>, shape=box, color="0.384106 0.8 1.0"]
+1 -> 2
+1 -> 1
+2 [label=<<FONT FACE="Courier New"><b>rpo#2</b>
+<br align="left"/>Start: 74</FONT>>, shape=box, color="0.490066 0.8 1.0"]
+2 -> 3
+2 -> 6
+3 [label=<<FONT FACE="Courier New"><b>rpo#3</b>
+<br align="left"/>Start: 118</FONT>>, shape=box, color="0.781457 0.8 1.0"]
+3 -> 4
+3 -> 2
+6 [label=<<FONT FACE="Courier New"><b>rpo#6</b>
+<br align="left"/>Start: 128</FONT>>, shape=box, color="0.847682 0.8 1.0"]
+4 [label=<<FONT FACE="Courier New"><b>rpo#4</b>
+<br align="left"/>Start: 125</FONT>>, shape=box, color="0.827815 0.8 1.0"]
+4 -> 5
+}

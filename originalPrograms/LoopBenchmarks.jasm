@@ -1,0 +1,159 @@
+package com/OsGrGreen/IrreCrucible;
+
+public super class LoopBenchmarks version 69:0
+{
+  public Method "<init>":"()V"
+    stack 1  locals 1
+  {
+         aload_0;
+         invokespecial     Method java/lang/Object."<init>":"()V";
+         return;
+  }
+
+  static Method unrollAndVectorize:"([IZ)I"
+    stack 3  locals 4
+  {
+         iconst_0;
+         istore_2;
+         iload_1;
+         ifeq              L6;
+  L6:    stack_frame_type  append;
+           locals_map      int;
+         iconst_0;
+         istore_3;
+  L8:    stack_frame_type  append;
+           locals_map      int;
+         iload_3;
+         aload_0;
+         arraylength;
+         if_icmpge         L26;
+         iload_2;
+         aload_0;
+         iload_3;
+         iaload;
+         iadd;
+         istore_2;
+         iinc              3, 1;
+         goto              L8;
+  L26:   stack_frame_type  chop1;
+         iload_2;
+         ireturn;
+  }
+
+  static Method constantPropogate:"(Z)I"
+    stack 2  locals 3
+  {
+         iconst_0;
+         istore_1;
+         iload_0;
+         ifeq              L6;
+         iconst_0;
+         istore_2;
+  L8:    stack_frame_type  append;
+           locals_map      int;
+         iload_2;
+         bipush            64;
+         if_icmpge         L23;
+         iinc              1, 1;      
+  L6:    
+         iinc              2, 1;
+         goto              L8;
+  L23:   stack_frame_type  chop1;
+         iload_1;
+         ireturn;
+  }
+
+  static Method fullyUnroll:"([IZ)I"
+    stack 3  locals 4
+  {
+         iconst_0;
+         istore_2;
+         iload_1;
+         ifeq              L6;
+  L6:    stack_frame_type  append;
+           locals_map      int;
+         iconst_0;
+         istore_3;
+  L8:    stack_frame_type  append;
+           locals_map      int;
+         iload_3;
+         bipush            16;
+         if_icmpge         L26;
+         iload_2;
+         aload_0;
+         iload_3;
+         iaload;
+         iadd;
+         istore_2;
+         iinc              3, 1;
+         goto              L8;
+  L26:   stack_frame_type  chop1;
+         iload_2;
+         ireturn;
+  }
+
+  static Method fullyUnrollAndConstantPropogate:"(Z)I"
+    stack 3  locals 3
+  {
+         iconst_0;
+         istore_1;
+         iload_0;
+         ifeq              L6;
+  L6:    stack_frame_type  append;
+           locals_map      int;
+         iconst_0;
+         istore_2;
+  L8:    stack_frame_type  append;
+           locals_map      int;
+         iload_2;
+         bipush            16;
+         if_icmpge         L36;
+         iload_1;
+         iload_2;
+         iconst_2;
+         irem;
+         ifne              L26;
+         bipush            10;
+         goto              L28;
+  L26:   stack_frame_type  stack1;
+           stack_map       int;
+         bipush            20;
+  L28:   stack_frame_type  full;
+           locals_map      int, int, int;
+           stack_map       int, int;
+         iadd;
+         istore_1;
+         iinc              2, 1;
+         goto              L8;
+  L36:   stack_frame_type  chop1;
+         iload_1;
+         ireturn;
+  }
+
+  static Method empty:"(Z)I"
+    stack 2  locals 4
+  {
+         iconst_0;
+         istore_1;
+         iload_0;
+         ifeq              L6;
+  L6:    stack_frame_type  append;
+           locals_map      int;
+         iconst_0;
+         istore_2;
+  L8:    stack_frame_type  append;
+           locals_map      int;
+         iload_2;
+         bipush            64;
+         if_icmpge         L22;
+         iconst_0;
+         istore_3;
+         iinc              2, 1;
+         goto              L8;
+  L22:   stack_frame_type  chop1;
+         iload_1;
+         ireturn;
+  }
+
+  SourceFile               "LoopBenchmarks.java";
+} // end Class com/OsGrGreen/IrreCrucible/LoopBenchmarks compiled from "LoopBenchmarks.java"

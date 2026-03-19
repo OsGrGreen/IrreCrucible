@@ -1,0 +1,545 @@
+super public class com/OsGrGreen/IrreCrucible/IrreducibleBenchmark30
+{
+    public Method "<init>":"()V"
+    stack 2 locals 1
+    {
+        aload_0;
+        invokespecial  Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method meth_1:"(Ljava/lang/Object;Ljava/lang/Object;ILjava/lang/Object;)Ljava/lang/Object;"
+    stack 200 locals 200
+    {
+        aconst_null;
+        astore 4;
+    L0:
+        aload 0;
+        astore 0;
+        iload 2;
+        ldc_w -1011255390;
+        if_icmpge L16;
+        ldc String "const object 228799\n";
+        aconst_null;
+        if_acmpeq L15;
+        aload 1;
+        ldc String "const object 253767\n";
+        if_acmpne L18;
+        goto L1;
+    L1:
+        aload 1;
+        astore 1;
+        aload 4;
+        astore 4;
+        aload 3;
+        astore 3;
+        ldc_w 1022674755;
+        ldc_w 1023907726;
+        iadd;
+        istore 2;
+        aload 0;
+        astore 0;
+        aload 3;
+        astore 4;
+        ldc String "const object 586397\n";
+        astore 4;
+        aload 4;
+        astore 4;
+        ldc_w 307678589;
+        ldc_w 1817442069;
+        if_icmpge L4;
+        ldc_w -1622731222;
+        ldc_w -220220063;
+        if_icmple L15;
+        goto L14;
+    L2:
+        aload 0;
+        astore 3;
+        ldc String "const object 822033\n";
+        astore 4;
+        aload 1;
+        astore 4;
+        aload 1;
+        astore 3;
+        iload 2;
+        iload 2;
+        imul;
+        istore 2;
+        aload 0;
+        astore 0;
+        aconst_null;
+        aconst_null;
+        if_acmpeq L11;
+        goto L11;
+    L3:
+        ldc_w -600119805;
+        ldc_w 1982557714;
+        iadd;
+        istore 2;
+        iload 2;
+        ldc_w 215062575;
+        ior;
+        istore 2;
+        aconst_null;
+        astore 1;
+        aload 1;
+        astore 1;
+        ldc String "const object 134607\n";
+        aload 1;
+        if_acmpeq L18;
+        aload 1;
+        aconst_null;
+        if_acmpeq L6;
+        goto L2;
+    L4:
+        iload 2;
+        istore 2;
+        aconst_null;
+        astore 4;
+        aload 0;
+        aconst_null;
+        if_acmpeq L12;
+        goto L8;
+    L5:
+        aload 4;
+        astore 3;
+        aload 0;
+        astore 0;
+        aload 3;
+        astore 1;
+        goto L1;
+    L6:
+        aload 1;
+        astore 1;
+        aconst_null;
+        astore 1;
+        ldc_w -1164136005;
+        ldc_w -129229704;
+        if_icmpge L3;
+        iload 2;
+        ldc_w -1466444082;
+        if_icmple L1;
+        goto L13;
+    L7:
+        aload 1;
+        aconst_null;
+        if_acmpeq L14;
+        ldc_w -1015096631;
+        iload 2;
+        if_icmpne L6;
+        goto L11;
+    L8:
+        iload 2;
+        ldc_w 1406648;
+        imul;
+        istore 2;
+        aload 1;
+        astore 1;
+        ldc String "const object 210693\n";
+        astore 3;
+        iload 2;
+        iload 2;
+        imul;
+        istore 2;
+        iload 2;
+        iload 2;
+        if_icmpge L10;
+        goto L14;
+    L9:
+        iload 2;
+        ldc_w -1504189928;
+        if_icmpeq L4;
+        goto L18;
+    L10:
+        aload 1;
+        astore 1;
+        aload 0;
+        astore 0;
+        iload 2;
+        ldc_w 1551205368;
+        ior;
+        istore 2;
+        aload 1;
+        astore 1;
+        iload 2;
+        iload 2;
+        isub;
+        istore 2;
+        iload 2;
+        istore 2;
+        aload 1;
+        astore 0;
+        aload 0;
+        astore 4;
+        iload 2;
+        ldc_w -217546489;
+        if_icmpeq L2;
+        goto L11;
+    L11:
+        aload 3;
+        astore 3;
+        aload 1;
+        astore 1;
+        iload 2;
+        ldc_w 468591310;
+        if_icmpge L5;
+        goto L17;
+    L12:
+        aload 1;
+        astore 1;
+        aload 1;
+        astore 0;
+        aload 0;
+        astore 0;
+        aload 4;
+        astore 4;
+        aload 0;
+        astore 0;
+        aload 4;
+        astore 4;
+        aload 0;
+        astore 0;
+        iload 2;
+        iload 2;
+        imul;
+        istore 2;
+        aconst_null;
+        aconst_null;
+        if_acmpeq L4;
+        goto L9;
+    L13:
+        aload 1;
+        astore 1;
+        ldc String "const object 202785\n";
+        astore 3;
+        aload 0;
+        astore 0;
+        aload 4;
+        astore 4;
+        aload 0;
+        astore 0;
+        aload 4;
+        astore 0;
+        aload 4;
+        astore 0;
+        iload 2;
+        iload 2;
+        iand;
+        istore 2;
+        iload 2;
+        ldc_w -2085279392;
+        if_icmpge L4;
+        aload 4;
+        aload 4;
+        if_acmpne L18;
+        goto L13;
+    L14:
+        aload 3;
+        astore 3;
+        aload 0;
+        astore 0;
+        aload 3;
+        astore 3;
+        aload 3;
+        astore 3;
+        aconst_null;
+        astore 0;
+        aconst_null;
+        astore 1;
+        aload 3;
+        astore 0;
+        aload 4;
+        astore 4;
+        ldc String "const object 131071\n";
+        astore 0;
+        aload 4;
+        areturn;
+    L15:
+        aload 1;
+        astore 1;
+        ldc String "const object 341677\n";
+        astore 3;
+        aconst_null;
+        astore 1;
+        aload 1;
+        astore 4;
+        iload 2;
+        ldc_w 655623108;
+        if_icmpne L14;
+        iload 2;
+        ldc_w 2134719855;
+        if_icmpne L10;
+        aload 4;
+        aconst_null;
+        if_acmpeq L16;
+        goto L7;
+    L16:
+        iload 2;
+        ldc_w -378204279;
+        isub;
+        istore 2;
+        aload 0;
+        astore 0;
+        aconst_null;
+        astore 4;
+        aload 4;
+        astore 4;
+        aload 1;
+        astore 1;
+        aload 0;
+        astore 4;
+        aconst_null;
+        astore 3;
+        aload 1;
+        aconst_null;
+        if_acmpne L15;
+        goto L7;
+    L17:
+        ldc_w -592721335;
+        istore 2;
+        aload 4;
+        astore 4;
+        iload 2;
+        ldc_w -1481601529;
+        imul;
+        istore 2;
+        aload 4;
+        astore 4;
+        aload 3;
+        astore 3;
+        aload 0;
+        astore 0;
+        ldc_w -1639251430;
+        istore 2;
+        ldc String "const object 774188\n";
+        astore 4;
+        aload 1;
+        astore 1;
+        iload 2;
+        ldc_w -410299048;
+        if_icmplt L16;
+        goto L5;
+    L18:
+        aload 1;
+        astore 1;
+        aload 1;
+        astore 1;
+        aload 0;
+        astore 4;
+        ldc_w -2123279889;
+        iload 2;
+        iand;
+        istore 2;
+        ldc_w -1360450207;
+        ldc_w 2029091478;
+        if_icmpgt L5;
+        aload 3;
+        ldc String "const object 486145\n";
+        if_acmpeq L9;
+        goto L1;
+    }
+    public static Method meth_2:"()V"
+    stack 200 locals 200
+    {
+	ldc_w 15000;
+	istore_0;
+	iconst_0;
+	istore_1;
+  loopHeader:
+        ldc String "const object 459356\n";
+        aconst_null;
+        ldc_w 352247950;
+        aconst_null;
+        invokestatic Method meth_1:"(Ljava/lang/Object;Ljava/lang/Object;ILjava/lang/Object;)Ljava/lang/Object;";
+	pop;
+	iload_1;
+	iconst_1;
+	iadd;
+	dup;
+	istore_1;
+	iload_0;
+	if_icmpne loopHeader;
+	return;
+    }
+    public static Method meth_3:"(IILjava/lang/Object;II)Ljava/lang/Object;"
+    stack 200 locals 200
+    {
+        aconst_null;
+        astore 5;
+    L0:
+        iload 3;
+        istore 1;
+        goto L6;
+    L1:
+        aload 2;
+        astore 2;
+        iload 3;
+        ldc_w -1259408725;
+        imul;
+        istore 3;
+        aload 5;
+        astore 2;
+        iload 4;
+        ldc_w -1625396721;
+        iadd;
+        istore 4;
+        ldc_w 49750332;
+        ldc_w 263749209;
+        imul;
+        istore 0;
+        ldc_w -1010536821;
+        ldc_w 1131139356;
+        isub;
+        istore 4;
+        ldc_w 1096855882;
+        ldc_w 1197497467;
+        if_icmplt L4;
+        iload 1;
+        ldc_w 2048347695;
+        if_icmpeq L4;
+        iload 1;
+        ldc_w -1141567172;
+        if_icmple L2;
+        goto L3;
+    L2:
+        iload 4;
+        iload 4;
+        iand;
+        istore 4;
+        iload 1;
+        iload 3;
+        iand;
+        istore 1;
+        iload 3;
+        iload 4;
+        ior;
+        istore 3;
+        iload 1;
+        istore 1;
+        iload 3;
+        istore 3;
+        goto L6;
+    L3:
+        ldc_w -1161944238;
+        istore 3;
+        aload 2;
+        astore 2;
+        aconst_null;
+        astore 2;
+        ldc_w 823801977;
+        iload 1;
+        imul;
+        istore 0;
+        ldc_w 1954777830;
+        iload 4;
+        ior;
+        istore 4;
+        aload 5;
+        astore 5;
+        iload 1;
+        iload 1;
+        ior;
+        istore 1;
+        goto L4;
+    L4:
+        aload 2;
+        astore 2;
+        iload 0;
+        ldc_w 1183528706;
+        iadd;
+        istore 0;
+        iload 3;
+        iload 1;
+        iadd;
+        istore 3;
+        aload 5;
+        astore 5;
+        aconst_null;
+        astore 2;
+        iload 4;
+        istore 0;
+        goto L5;
+    L5:
+        iload 4;
+        ldc_w -856511514;
+        isub;
+        istore 4;
+        iload 3;
+        istore 3;
+        iload 1;
+        istore 1;
+        iload 1;
+        istore 3;
+        aconst_null;
+        aconst_null;
+        if_acmpeq L1;
+        goto L1;
+    L6:
+        iload 4;
+        ldc_w -2014373408;
+        iadd;
+        istore 4;
+        aload 5;
+        astore 2;
+        aload 2;
+        ldc String "const object 832937\n";
+        if_acmpne L1;
+        goto L7;
+    L7:
+        aload 2;
+        astore 2;
+        aload 2;
+        astore 2;
+        aload 2;
+        astore 2;
+        aload 5;
+        astore 5;
+        iload 1;
+        iload 4;
+        iadd;
+        istore 1;
+        aload 2;
+        astore 2;
+        aload 2;
+        astore 2;
+        iload 0;
+        iload 3;
+        isub;
+        istore 0;
+        iload 1;
+        ldc_w 6243204;
+        iand;
+        istore 1;
+        aload 5;
+        areturn;
+    }
+    public static Method meth_4:"()V"
+    stack 200 locals 200
+    {
+	ldc_w 15000;
+	istore_0;
+	iconst_0;
+	istore_1;
+  loopHeader:
+        ldc_w -532650584;
+        ldc_w -1577626387;
+        ldc String "const object 616971\n";
+        ldc_w -879365019;
+        ldc_w 1878156970;
+        invokestatic Method meth_3:"(IILjava/lang/Object;II)Ljava/lang/Object;";
+	pop;
+	iload_1;
+	iconst_1;
+	iadd;
+	dup;
+	istore_1;
+	iload_0;
+	if_icmpne loopHeader;
+	return;
+    }
+    public static Method main:"([Ljava/lang/String;)V"
+    stack 100 locals 100
+    {
+        invokestatic Method meth_2:"()V";
+        return;
+    }
+} // class X

@@ -1,0 +1,47 @@
+<graphDocument>
+<group>
+<properties>
+<p name='name'>
+virtual jboolean java.lang.String.isLatin1()</p>
+<p name='compilationId'>
+122</p>
+<p name='arguments'>
+-XX:+CIDispatch -XX:PrintIdealGraphLevel=6 -XX:PrintIdealGraphFile=JMHError.xml </p>
+<p name='machine'>
+Host: DESKTOP-QHA8IL2, AMD Ryzen 5 4500U with Radeon Graphics, 6 cores, 3G, Ubuntu 20.04.6 LTS
+</p>
+<p name='cpuFeatures'>
+cx8, cmov, fxsr, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4a, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, clmul, bmi1, bmi2, adx, sha, fma, vzeroupper, clflush, clflushopt, clwb, hv, rdtscp, rdpid, f16c</p>
+<p name='vm'>
+OpenJDK Runtime Environment (27.0) (fastdebug build 27-internal-adhoc.zaoshu.jdk)
+</p>
+<p name='dateTime'>
+Time: Wed Mar  4 11:57:25 2026 CET elapsed time: 0.296905 seconds (0d 0h 0m 0s)
+</p>
+<p name='processId'>
+4257</p>
+<p name='threadId'>
+4276</p>
+</properties>
+<graph name='Bytecode 0: getstatic'>
+<properties>
+<p name='frame 0:'>
+Parse::do_one_bytecode() (parse2.cpp:2963)</p>
+<p name='frame 1:'>
+Parse::do_one_block() (parse1.cpp:1637)</p>
+<p name='frame 2:'>
+Parse::do_all_blocks() (parse1.cpp:737)</p>
+<p name='frame 3:'>
+Parse::Parse(JVMState*, ciMethod*, float) (parse1.cpp:638)</p>
+<p name='frame 4:'>
+ParseGenerator::generate(JVMState*) (callGenerator.cpp:97)</p>
+<p name='frame 5:'>
+Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*) (compile.cpp:807)</p>
+<p name='map'>
+21</p>
+<p name='block'>
+0</p>
+</properties> <!-- missing closing tag -->
+</graph> <!-- missing closing tag -->
+</group> <!-- missing closing tag -->
+</graphDocument>

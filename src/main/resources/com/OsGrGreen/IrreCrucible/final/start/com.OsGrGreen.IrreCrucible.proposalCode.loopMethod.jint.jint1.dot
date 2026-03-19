@@ -1,0 +1,25 @@
+digraph G {
+  fontname="Courier"
+  labeldistance=2.0
+  label="
+static jint com.OsGrGreen.IrreCrucible.proposalCode.loopMethod(jint, jint)"
+0 [label=<<FONT FACE="Courier New"><b>rpo#0</b>
+<br align="left"/>Start: 0</FONT>>, shape=box, color="0.000000 0.8 1.0"]
+0 -> 1
+0 -> 2
+1 [label=<<FONT FACE="Courier New"><b>rpo#1</b>
+<br align="left"/>Start: 7</FONT>>, shape=box, color="0.250000 0.8 1.0"]
+1 -> 3
+2 [label=<<FONT FACE="Courier New"><b>rpo#2</b>
+<br align="left"/>Start: 14</FONT>>, shape=box, color="0.500000 0.8 1.0"]
+2 -> 3
+3 [label=<<FONT FACE="Courier New"><b>rpo#3</b>
+<br align="left"/>Start: 18</FONT>>, shape=box, color="0.642857 0.8 1.0"]
+3 -> 4
+3 -> 5
+4 [label=<<FONT FACE="Courier New"><b>rpo#4</b>
+<br align="left"/>Start: 23</FONT>>, shape=box, color="0.821429 0.8 1.0"]
+4 -> 2
+5 [label=<<FONT FACE="Courier New"><b>rpo#5</b>
+<br align="left"/>Start: 26</FONT>>, shape=box, color="0.928571 0.8 1.0"]
+}

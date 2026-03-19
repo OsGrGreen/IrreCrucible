@@ -1,0 +1,145 @@
+digraph G {
+  fontname="Courier"
+  labeldistance=2.0
+  label="
+static void com.OsGrGreen.IrreCrucible.IrreducibleBenchmark12.meth_1(jint, jobject, jobject, jobject, jobject, jobject, jobject, jobject)"
+0 [label=<<FONT FACE="Courier New"><b>rpo#0</b>
+<br align="left"/>Start: 0</FONT>>, shape=box, color="0.000000 0.8 1.0"]
+0 -> 1
+0 -> 24
+1 [label=<<FONT FACE="Courier New"><b>rpo#1</b>
+<br align="left"/>Start: 8</FONT>>, shape=box, color="0.017897 0.8 1.0"]
+1 -> 2
+1 -> 31
+24 [label=<<FONT FACE="Courier New"><b>rpo#24</b>
+<br align="left"/>Start: 319</FONT>>, shape=box, color="0.713647 0.8 1.0"]
+24 -> 25
+2 [label=<<FONT FACE="Courier New"><b>rpo#2</b>
+<br align="left"/>Start: 14</FONT>>, shape=box, color="0.031320 0.8 1.0"]
+2 -> 3
+2 -> 34
+31 [label=<<FONT FACE="Courier New"><b>rpo#31</b>
+<br align="left"/>Start: 188</FONT>>, shape=box, color="0.420582 0.8 1.0"]
+31 -> 32
+31 -> 25
+3 [label=<<FONT FACE="Courier New"><b>rpo#3</b>
+<br align="left"/>Start: 22</FONT>>, shape=box, color="0.049217 0.8 1.0"]
+3 -> 4
+3 -> 29
+34 [label=<<FONT FACE="Courier New"><b>rpo#34</b>
+<br align="left"/>Start: 409</FONT>>, shape=box, color="0.914989 0.8 1.0"]
+34 -> 35
+34 -> 36
+4 [label=<<FONT FACE="Courier New"><b>rpo#4</b>
+<br align="left"/>Start: 31</FONT>>, shape=box, color="0.069351 0.8 1.0"]
+4 -> 5
+4 -> 38
+29 [label=<<FONT FACE="Courier New"><b>rpo#29</b>
+<br align="left"/>Start: 383</FONT>>, shape=box, color="0.856823 0.8 1.0"]
+29 -> 30
+29 -> 34
+5 [label=<<FONT FACE="Courier New"><b>rpo#5</b>
+<br align="left"/>Start: 38</FONT>>, shape=box, color="0.085011 0.8 1.0"]
+5 -> 6
+5 -> 15
+38 [label=<<FONT FACE="Courier New"><b>rpo#38</b>
+<br align="left"/>Start: 442</FONT>>, shape=box, color="0.988814 0.8 1.0"]
+6 [label=<<FONT FACE="Courier New"><b>rpo#6</b>
+<br align="left"/>Start: 46</FONT>>, shape=box, color="0.102908 0.8 1.0"]
+6 -> 7
+6 -> 29
+15 [label=<<FONT FACE="Courier New"><b>rpo#15</b>
+<br align="left"/>Start: 114</FONT>>, shape=box, color="0.255034 0.8 1.0"]
+15 -> 16
+7 [label=<<FONT FACE="Courier New"><b>rpo#7</b>
+<br align="left"/>Start: 54</FONT>>, shape=box, color="0.120805 0.8 1.0"]
+7 -> 8
+7 -> 16
+8 [label=<<FONT FACE="Courier New"><b>rpo#8</b>
+<br align="left"/>Start: 61</FONT>>, shape=box, color="0.136465 0.8 1.0"]
+8 -> 9
+8 -> 10
+16 [label=<<FONT FACE="Courier New"><b>rpo#16</b>
+<br align="left"/>Start: 330</FONT>>, shape=box, color="0.738255 0.8 1.0"]
+16 -> 17
+16 -> 36
+9 [label=<<FONT FACE="Courier New"><b>rpo#9</b>
+<br align="left"/>Start: 68</FONT>>, shape=box, color="0.152125 0.8 1.0"]
+9 -> 31
+10 [label=<<FONT FACE="Courier New"><b>rpo#10</b>
+<br align="left"/>Start: 393</FONT>>, shape=box, color="0.879195 0.8 1.0"]
+10 -> 11
+10 -> 38
+14 [label=<<FONT FACE="Courier New"><b>rpo#14</b>
+<br align="left"/>Start: 393</FONT>>, shape=box, color="0.879195 0.8 1.0"]
+14 -> 11
+14 -> 38
+20 [label=<<FONT FACE="Courier New"><b>rpo#20</b>
+<br align="left"/>Start: 71</FONT>>, shape=box, color="0.158837 0.8 1.0"]
+20 -> 21
+20 -> 15
+23 [label=<<FONT FACE="Courier New"><b>rpo#23</b>
+<br align="left"/>Start: 71</FONT>>, shape=box, color="0.158837 0.8 1.0"]
+23 -> 21
+23 -> 15
+21 [label=<<FONT FACE="Courier New"><b>rpo#21</b>
+<br align="left"/>Start: 111</FONT>>, shape=box, color="0.248322 0.8 1.0"]
+21 -> 22
+22 [label=<<FONT FACE="Courier New"><b>rpo#22</b>
+<br align="left"/>Start: 141</FONT>>, shape=box, color="0.315436 0.8 1.0"]
+22 -> 23
+32 [label=<<FONT FACE="Courier New"><b>rpo#32</b>
+<br align="left"/>Start: 200</FONT>>, shape=box, color="0.447427 0.8 1.0"]
+32 -> 33
+32 -> 25
+25 [label=<<FONT FACE="Courier New"><b>rpo#25</b>
+<br align="left"/>Start: 247</FONT>>, shape=box, color="0.552573 0.8 1.0"]
+25 -> 26
+25 -> 27
+33 [label=<<FONT FACE="Courier New"><b>rpo#33</b>
+<br align="left"/>Start: 207</FONT>>, shape=box, color="0.463087 0.8 1.0"]
+33 -> 24
+13 [label=<<FONT FACE="Courier New"><b>rpo#13</b>
+<br align="left"/>Start: 210</FONT>>, shape=box, color="0.469799 0.8 1.0"]
+13 -> 14
+26 [label=<<FONT FACE="Courier New"><b>rpo#26</b>
+<br align="left"/>Start: 291</FONT>>, shape=box, color="0.651007 0.8 1.0"]
+26 -> 31
+27 [label=<<FONT FACE="Courier New"><b>rpo#27</b>
+<br align="left"/>Start: 345</FONT>>, shape=box, color="0.771812 0.8 1.0"]
+27 -> 28
+27 -> 29
+18 [label=<<FONT FACE="Courier New"><b>rpo#18</b>
+<br align="left"/>Start: 294</FONT>>, shape=box, color="0.657718 0.8 1.0"]
+18 -> 19
+18 -> 20
+19 [label=<<FONT FACE="Courier New"><b>rpo#19</b>
+<br align="left"/>Start: 316</FONT>>, shape=box, color="0.706935 0.8 1.0"]
+19 -> 24
+17 [label=<<FONT FACE="Courier New"><b>rpo#17</b>
+<br align="left"/>Start: 342</FONT>>, shape=box, color="0.765101 0.8 1.0"]
+17 -> 18
+36 [label=<<FONT FACE="Courier New"><b>rpo#36</b>
+<br align="left"/>Start: 424</FONT>>, shape=box, color="0.948546 0.8 1.0"]
+36 -> 37
+36 -> 24
+28 [label=<<FONT FACE="Courier New"><b>rpo#28</b>
+<br align="left"/>Start: 380</FONT>>, shape=box, color="0.850112 0.8 1.0"]
+28 -> 29
+30 [label=<<FONT FACE="Courier New"><b>rpo#30</b>
+<br align="left"/>Start: 390</FONT>>, shape=box, color="0.872483 0.8 1.0"]
+30 -> 31
+11 [label=<<FONT FACE="Courier New"><b>rpo#11</b>
+<br align="left"/>Start: 399</FONT>>, shape=box, color="0.892617 0.8 1.0"]
+11 -> 12
+11 -> 13
+12 [label=<<FONT FACE="Courier New"><b>rpo#12</b>
+<br align="left"/>Start: 406</FONT>>, shape=box, color="0.908277 0.8 1.0"]
+12 -> 38
+35 [label=<<FONT FACE="Courier New"><b>rpo#35</b>
+<br align="left"/>Start: 421</FONT>>, shape=box, color="0.941834 0.8 1.0"]
+35 -> 36
+37 [label=<<FONT FACE="Courier New"><b>rpo#37</b>
+<br align="left"/>Start: 439</FONT>>, shape=box, color="0.982103 0.8 1.0"]
+37 -> 38
+}
