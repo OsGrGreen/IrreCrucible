@@ -1,0 +1,1040 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGSEGV (0xb) at pc=0x00007cfaf50096fd, pid=8939, tid=8954
+#
+# JRE version: OpenJDK Runtime Environment (27.0) (fastdebug build 27-internal-adhoc.zaoshu.jdk)
+# Java VM: OpenJDK 64-Bit Server VM (fastdebug 27-internal-adhoc.zaoshu.jdk, compiled mode, compressed oops, compressed class ptrs, g1 gc, linux-amd64)
+# Problematic frame:
+# V  [libjvm.so+0x18096fd]  Parse::merge_common(Parse::Block*, int)+0x12d
+#
+# Core dump will be written. Default location: Determined by the following: "/wsl-capture-crash %t %E %p %s" (alternatively, falling back to /home/zaoshu/exjobb/IrreCrucible/src/main/resources/core.8939)
+#
+# If you would like to submit a bug report, please visit:
+#   https://bugreport.java.com/bugreport/crash.jsp
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Xcomp -XX:-Inline -XX:-TieredCompilation -XX:CompileCommand=compileonly,com.OsGrGreen.IrreCrucible.IrreducibleBenchmark1::* -XX:+CIDispatch -XX:+TraceOptoParse com/OsGrGreen/IrreCrucible/IrreducibleBenchmark1
+
+Host: DESKTOP-QHA8IL2, AMD Ryzen 5 4500U with Radeon Graphics, 6 cores, 3G, Ubuntu 20.04.6 LTS
+Time: Thu Apr  2 15:46:40 2026 CEST elapsed time: 1.834929 seconds (0d 0h 0m 1s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00007cfaec1973a0):  JavaThread "C2 CompilerThread0" daemon [_thread_in_native, id=8954, stack(0x00007cfad31fa000,0x00007cfad32fb000) (1028K)]
+
+
+Current CompileTask:
+C2:1835   25    b        com.OsGrGreen.IrreCrucible.IrreducibleBenchmark1::meth_1 (431 bytes)
+
+Stack: [0x00007cfad31fa000,0x00007cfad32fb000],  sp=0x00007cfad32f73a0,  free space=1012k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [libjvm.so+0x18096fd]  Parse::merge_common(Parse::Block*, int)+0x12d  (node.hpp:1021)
+V  [libjvm.so+0x1816b81]  Parse::do_if(BoolTest::mask, Node*)+0x731  (parse2.cpp:1657)
+V  [libjvm.so+0x181ee88]  Parse::do_one_bytecode()+0x2d98  (parse2.cpp:2905)
+V  [libjvm.so+0x180b0f1]  Parse::do_one_block()+0x401  (parse1.cpp:1626)
+V  [libjvm.so+0x180c1f8]  Parse::do_all_blocks()+0x138  (parse1.cpp:737)
+V  [libjvm.so+0x180f554]  Parse::Parse(JVMState*, ciMethod*, float)+0xb54  (parse1.cpp:638)
+V  [libjvm.so+0xa23334]  ParseGenerator::generate(JVMState*)+0x154  (callGenerator.cpp:97)
+V  [libjvm.so+0xbeac25]  Compile::Compile(ciEnv*, ciMethod*, int, Options, DirectiveSet*)+0x1675  (compile.cpp:807)
+V  [libjvm.so+0xa204cb]  C2Compiler::compile_method(ciEnv*, ciMethod*, int, bool, DirectiveSet*)+0x1cb  (c2compiler.cpp:147)
+V  [libjvm.so+0xbf8a47]  CompileBroker::invoke_compiler_on_method(CompileTask*)+0xa67  (compileBroker.cpp:2345)
+V  [libjvm.so+0xbf9780]  CompileBroker::compiler_thread_loop()+0x4a0  (compileBroker.cpp:1989)
+V  [libjvm.so+0x114a5be]  JavaThread::thread_main_inner()+0xee  (javaThread.cpp:776)
+V  [libjvm.so+0x1cf84ae]  Thread::call_run()+0xbe  (thread.cpp:242)
+V  [libjvm.so+0x17be70b]  thread_native_entry(Thread*)+0x11b  (os_linux.cpp:860)
+
+siginfo: si_signo: 11 (SIGSEGV), si_code: 1 (SEGV_MAPERR), si_addr: 0x0000000000000034
+
+Registers:
+RAX=0x0000000000000000, RBX=0x0000000000000196, RCX=0x0000000000000196, RDX=0x0000000000000000
+RSP=0x00007cfad32f73a0, RBP=0x00007cfad32f7430, RSI=0x00007cfaac0bb738, RDI=0x00007cfaac133158
+R8 =0x0000000000000000, R9 =0x00007cfad32f6a50, R10=0x00000000000007ce, R11=0x0000000000000000
+R12=0x0000000000000196, R13=0x00007cfad32f77a0, R14=0x00007cfaac0fec68, R15=0x0000000000000000
+RIP=0x00007cfaf50096fd, EFLAGS=0x0000000000010206, CSGSFS=0x002b000000000033, ERR=0x0000000000000004
+  TRAPNO=0x000000000000000e
+
+XMM[0]=0x2525252525252525 0x2525252525252525
+XMM[1]=0x000000ff00ff0000 0x0000000000ff0000
+XMM[2]=0x000000ff00000000 0x0000000000ff0000
+XMM[3]=0x0000000000000000 0x0000000000000000
+XMM[4]=0x0000000000000000 0x000000003f666666
+XMM[5]=0x00007cfaac0f8a90 0x00007cfaac107bb0
+XMM[6]=0x00007cfaac104ef0 0x00007cfaac103eb0
+XMM[7]=0x0000000000000000 0x00000000ffffffff
+XMM[8]=0x4d564a0064252075 0x6968706f6e006574
+XMM[9]=0x0000000000000000 0x0000000000000000
+XMM[10]=0x76f988da5cb0a9dc 0x4a7484aa2de92c6f
+XMM[11]=0x240ca1cc0fc19dc6 0xefbe4786e49b69c1
+XMM[12]=0xc19bf1749bdc06a7 0x80deb1fe72be5d74
+XMM[13]=0x550c7dc3243185be 0x12835b01d807aa98
+XMM[14]=0xab1c5ed5923f82a4 0x59f111f13956c25b
+XMM[15]=0xe9b5dba5b5c0fbcf 0x71374491428a2f98
+  MXCSR=0x00001fa2
+
+
+Register to memory mapping:
+
+RAX=0x0 is null
+RBX=0x0000000000000196 is an unknown value
+RCX=0x0000000000000196 is an unknown value
+RDX=0x0 is null
+RSP=0x00007cfad32f73a0 is pointing into the stack for thread: 0x00007cfaec1973a0
+RBP=0x00007cfad32f7430 is pointing into the stack for thread: 0x00007cfaec1973a0
+RSI=0x00007cfaac0bb738 points into unknown readable memory: 0x00007cfaac126598 | 98 65 12 ac fa 7c 00 00
+RDI=0x00007cfaac133158 points into unknown readable memory: 0x00007cfaf5d8ce68 | 68 ce d8 f5 fa 7c 00 00
+R8 =0x0 is null
+R9 =0x00007cfad32f6a50 is pointing into the stack for thread: 0x00007cfaec1973a0
+R10=0x00000000000007ce is an unknown value
+R11=0x0 is null
+R12=0x0000000000000196 is an unknown value
+R13=0x00007cfad32f77a0 is pointing into the stack for thread: 0x00007cfaec1973a0
+R14=0x00007cfaac0fec68 points into unknown readable memory: 0x00007cfaf5d8ce68 | 68 ce d8 f5 fa 7c 00 00
+R15=0x0 is null
+
+Top of Stack: (sp=0x00007cfad32f73a0)
+0x00007cfad32f73a0:   00007cfad32f73f0 00007cfaac0bb8c8   .s/..|.......|..
+0x00007cfad32f73b0:   00007cfad32f7400 00007cfaac0feb68   .t/..|..h....|..
+0x00007cfad32f73c0:   00007cfad32f77a0 00007cfaac0feb68   .w/..|..h....|..
+0x00007cfad32f73d0:   00007cfaac0bb738 00007cfaf50155d1   8....|...U...|..
+0x00007cfad32f73e0:   00007cfaac0feb68 0000000b000fd848   h....|..H.......
+0x00007cfad32f73f0:   00007cfaf5ddb5c0 0000000100daf895   .....|..........
+0x00007cfad32f7400:   00007cfad32f7430 00007cfaac0feb68   0t/..|..h....|..
+0x00007cfad32f7410:   00007cfad32f77a0 0000000000000005   .w/..|..........
+0x00007cfad32f7420:   00007cfaac0fead0 00007cfad32f74a0   .....|...t/..|..
+0x00007cfad32f7430:   00007cfad32f74f0 00007cfaf5016b81   .t/..|...k...|..
+0x00007cfad32f7440:   00007cfad32f74a0 3dccccd000000001   .t/..|.........=
+0x00007cfad32f7450:   00007cfaac0bb918 00007cfaac0bb738   .....|..8....|..
+0x00007cfad32f7460:   00007cfa3dccccd0 00007cfaac0fea30   ...=.|..0....|..
+0x00007cfad32f7470:   3f66666600000038 00007cfaac0fe8d8   8...fff?.....|..
+0x00007cfad32f7480:   00007cfaf5e44644 bf800000d32f7b90   DF...|...{/.....
+0x00007cfad32f7490:   0000000000000000 0000000000000000   ................
+0x00007cfad32f74a0:   00007cfad32f77a0 0000009e0000000b   .w/..|..........
+0x00007cfad32f74b0:   00007cfaac0ec480 00007cfa00000000   .....|.......|..
+0x00007cfad32f74c0:   00007cfad32f74f0 00007cfaf5e44644   .t/..|..DF...|..
+0x00007cfad32f74d0:   00007cfaac0fe8d8 00007cfad32f7b90   .....|...{/..|..
+0x00007cfad32f74e0:   0000000000000001 00007cfad32f77a0   .........w/..|..
+0x00007cfad32f74f0:   00007cfad32f7670 00007cfaf501ee88   pv/..|.......|..
+0x00007cfad32f7500:   00007cfad32f7530 00007cfaac0fd710   0u/..|.......|..
+0x00007cfad32f7510:   00007cfaac0fd848 00007cfaf5049c80   H....|.......|..
+0x00007cfad32f7520:   00007cfa0000000c 00007cfaac06f8a8   .....|.......|..
+0x00007cfad32f7530:   00007cfad32f75f0 00007cfaac0bb8c8   .u/..|.......|..
+0x00007cfad32f7540:   00007cfaec000b60 00007cfaf5e44644   `....|..DF...|..
+0x00007cfad32f7550:   00007cfaf591b218 0000000000000002   .....|..........
+0x00007cfad32f7560:   00007cfad32f7670 00007cfaf4fd2e2f   pv/..|../....|..
+0x00007cfad32f7570:   00000000012f75a0 0000003000000018   .u/.........0...
+0x00007cfad32f7580:   00007cfad32f7680 00007cfad32f7590   .v/..|...u/..|..
+0x00007cfad32f7590:   00007cfad32f7690 00007cfaf4278471   .v/..|..q.'..|..
+
+Instructions: (pc=0x00007cfaf50096fd)
+  0x00007cfaf50095fd:   00 00 48 8d 05 3e b0 e3 00 41 8b 75 50 8b 00 85
+  0x00007cfaf500960d:   c0 7f 14 48 8b 45 a0 48 8b 00 48 8b 40 58 39 70
+  0x00007cfaf500961d:   20 0f 85 8b 14 00 00 4c 89 ef e8 54 b9 80 ff 48
+  0x00007cfaf500962d:   8b 45 a0 48 83 78 18 00 48 8d 05 7b 5b e4 00 0f
+  0x00007cfaf500963d:   84 e2 0d 00 00 80 38 00 48 8d 05 74 1f dd 00 48
+  0x00007cfaf500964d:   89 45 c0 0f 85 6e 0d 00 00 48 8b 45 a0 48 8b 10
+  0x00007cfaf500965d:   48 8b 82 a8 00 00 00 48 85 c0 74 0a 48 39 50 18
+  0x00007cfaf500966d:   0f 84 b3 0a 00 00 48 8b 5d a0 48 8b 45 c0 48 8d
+  0x00007cfaf500967d:   35 21 1a 91 00 48 8b 38 0f b6 53 14 31 c0 e8 50
+  0x00007cfaf500968d:   96 fc ff 0f b6 73 14 40 88 75 bb 40 84 f6 74 0c
+  0x00007cfaf500969d:   48 8b 03 48 83 78 68 00 0f 94 45 bb 4d 8b 75 28
+  0x00007cfaf50096ad:   49 8b 85 08 01 00 00 4c 89 f7 48 89 85 78 ff ff
+  0x00007cfaf50096bd:   ff e8 9d 6b ff ff 48 89 c7 e8 a5 6a ff ff 48 8b
+  0x00007cfaf50096cd:   75 a0 4c 89 ef 48 89 45 98 e8 a5 ba ff ff 48 8d
+  0x00007cfaf50096dd:   05 62 af e3 00 8b 00 85 c0 0f 8e d0 0a 00 00 49
+  0x00007cfaf50096ed:   8b 7d 28 e8 6b 6b ff ff 48 89 c7 e8 73 6a ff ff
+=>0x00007cfaf50096fd:   8b 40 34 83 e0 3f 83 f8 20 0f 85 44 0a 00 00 48
+  0x00007cfaf500970d:   8d 05 31 af e3 00 44 8b 20 45 85 e4 0f 8e f1 0b
+  0x00007cfaf500971d:   00 00 49 8b 7d 28 e8 38 6b ff ff 48 89 c7 e8 40
+  0x00007cfaf500972d:   6a ff ff 48 89 45 c8 48 8d 05 09 af e3 00 8b 18
+  0x00007cfaf500973d:   85 db 0f 8e ab 0b 00 00 4c 89 f7 e8 23 6a ff ff
+  0x00007cfaf500974d:   8b 5d bc 48 8b 7d c8 48 89 c2 89 de e8 a2 74 ee
+  0x00007cfaf500975d:   fe 83 fb 01 0f 84 f9 0b 00 00 48 8d 05 d6 ae e3
+  0x00007cfaf500976d:   00 44 8b 18 45 85 db 7f 28 49 8b 06 48 8d 15 00
+  0x00007cfaf500977d:   26 22 ff 48 8b 80 90 00 00 00 48 39 d0 0f 85 75
+  0x00007cfaf500978d:   10 00 00 49 8b 46 68 83 78 0c 05 0f 85 1a 12 00
+  0x00007cfaf500979d:   00 48 8b 45 a0 48 8b 10 48 8b 82 a8 00 00 00 48
+  0x00007cfaf50097ad:   85 c0 74 0a 48 3b 50 18 0f 84 1b 09 00 00 c6 45
+  0x00007cfaf50097bd:   93 00 31 d2 48 8b 45 c0 48 8d 35 11 19 91 00 48
+  0x00007cfaf50097cd:   8b 38 31 c0 e8 0a 95 fc ff 41 83 7e 18 01 0f 86
+  0x00007cfaf50097dd:   a7 03 00 00 8b 45 bc 41 bc 01 00 00 00 48 c1 e0
+  0x00007cfaf50097ed:   03 48 89 45 a8 e9 a8 00 00 00 66 0f 1f 84 00 00
+
+
+Stack slot to memory mapping:
+
+stack at sp + 0 slots: 0x00007cfad32f73f0 is pointing into the stack for thread: 0x00007cfaec1973a0
+stack at sp + 1 slots: 0x00007cfaac0bb8c8 points into unknown readable memory: 0x00007cfaac06ea68 | 68 ea 06 ac fa 7c 00 00
+stack at sp + 2 slots: 0x00007cfad32f7400 is pointing into the stack for thread: 0x00007cfaec1973a0
+stack at sp + 3 slots: 0x00007cfaac0feb68 points into unknown readable memory: 0x00007cfaf5d99830 | 30 98 d9 f5 fa 7c 00 00
+stack at sp + 4 slots: 0x00007cfad32f77a0 is pointing into the stack for thread: 0x00007cfaec1973a0
+stack at sp + 5 slots: 0x00007cfaac0feb68 points into unknown readable memory: 0x00007cfaf5d99830 | 30 98 d9 f5 fa 7c 00 00
+stack at sp + 6 slots: 0x00007cfaac0bb738 points into unknown readable memory: 0x00007cfaac126598 | 98 65 12 ac fa 7c 00 00
+stack at sp + 7 slots: 0x00007cfaf50155d1: <offset 0x00000000018155d1> in /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/server/libjvm.so at 0x00007cfaf3800000
+
+Lock stack of current Java thread (top to bottom):
+
+
+---------------  P R O C E S S  ---------------
+
+uid  : 1000 euid : 1000 gid  : 1000 egid : 1000
+
+umask: 0022 (----w--w-)
+
+Threads class SMR info:
+_java_thread_list=0x00007cfaec3274c0, length=9, elements={
+0x00007cfaec02d180, 0x00007cfaec18dd40, 0x00007cfaec18f820, 0x00007cfaec191630,
+0x00007cfaec193110, 0x00007cfaec194be0, 0x00007cfaec1973a0, 0x00007cfaec1f59b0,
+0x00007cfaec326420
+}
+_java_thread_list_alloc_cnt=10, _java_thread_list_free_cnt=8, _java_thread_list_max=9, _nested_thread_list_max=0
+_tlh_cnt=38, _tlh_times=4, avg_tlh_time=0.11, _tlh_time_max=4
+_delete_lock_wait_cnt=0, _delete_lock_wait_max=0
+_to_delete_list_cnt=0, _to_delete_list_max=1
+
+Java Threads: ( => current thread )
+  0x00007cfaec02d180 JavaThread "main"                              [_thread_blocked, id=8940, stack(0x00007cfaf35b0000,0x00007cfaf36b1000) (1028K)]
+  0x00007cfaec18dd40 JavaThread "Reference Handler"          daemon [_thread_blocked, id=8949, stack(0x00007cfad36ff000,0x00007cfad3800000) (1028K)]
+  0x00007cfaec18f820 JavaThread "Finalizer"                  daemon [_thread_blocked, id=8950, stack(0x00007cfad35fe000,0x00007cfad36ff000) (1028K)]
+  0x00007cfaec191630 JavaThread "Signal Dispatcher"          daemon [_thread_blocked, id=8951, stack(0x00007cfad34fd000,0x00007cfad35fe000) (1028K)]
+  0x00007cfaec193110 JavaThread "Service Thread"             daemon [_thread_blocked, id=8952, stack(0x00007cfad33fc000,0x00007cfad34fd000) (1028K)]
+  0x00007cfaec194be0 JavaThread "Monitor Deflation Thread"   daemon [_thread_blocked, id=8953, stack(0x00007cfad32fb000,0x00007cfad33fc000) (1028K)]
+=>0x00007cfaec1973a0 JavaThread "C2 CompilerThread0"         daemon [_thread_in_native, id=8954, stack(0x00007cfad31fa000,0x00007cfad32fb000) (1028K)]
+  0x00007cfaec1f59b0 JavaThread "Common-Cleaner"             daemon [_thread_blocked, id=8955, stack(0x00007cfad30eb000,0x00007cfad31ec000) (1028K)]
+  0x00007cfaec326420 JavaThread "Notification Thread"        daemon [_thread_blocked, id=8957, stack(0x00007cfad2ee9000,0x00007cfad2fea000) (1028K)]
+Total: 9
+
+Other Threads:
+  0x00007cfaec12d650 VMThread "VM Thread"                           [id=8948, stack(0x00007cfad3ca3000,0x00007cfad3da3000) (1024K)]
+  0x00007cfaec0aae40 WatcherThread "VM Periodic Task Thread"        [id=8947, stack(0x00007cfad3da4000,0x00007cfad3ea4000) (1024K)]
+  0x00007cfaec05e520 WorkerThread "GC Thread#0"                     [id=8941, stack(0x00007cfaeaa9e000,0x00007cfaeab9e000) (1024K)]
+  0x00007cfac0008fa0 WorkerThread "GC Thread#1"                     [id=8956, stack(0x00007cfad2feb000,0x00007cfad30eb000) (1024K)]
+  0x00007cfaec06aa90 ConcurrentGCThread "G1 Main Marker"            [id=8942, stack(0x00007cfaea99d000,0x00007cfaeaa9d000) (1024K)]
+  0x00007cfaec06be90 WorkerThread "G1 Conc#0"                       [id=8943, stack(0x00007cfaea89c000,0x00007cfaea99c000) (1024K)]
+  0x00007cfaec0974b0 WorkerThread "G1 Refinement Workers#0"         [id=8945, stack(0x00007cfae8094000,0x00007cfae8194000) (1024K)]
+  0x00007cfaec095fd0 ConcurrentGCThread "G1 Refine Control"         [id=8944, stack(0x00007cfae8195000,0x00007cfae8295000) (1024K)]
+  0x00007cfaec0987e0 ConcurrentGCThread "G1 Service"                [id=8946, stack(0x00007cfad3f00000,0x00007cfad4000000) (1024K)]
+Total: 9
+
+Threads with active compile tasks:
+C2 CompilerThread0  20315   25    b        com.OsGrGreen.IrreCrucible.IrreducibleBenchmark1::meth_1 (431 bytes)
+Total: 1
+
+VM state: not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap address: 0x00000000c7a00000, size: 902 MB, Compressed Oops mode: 32-bit
+
+CDS archive(s) not mapped
+Compressed class space mapped at: 0x000000007c000000-0x00000000bc000000, reserved size: 1073741824
+UseCompressedClassPointers 1, UseCompactObjectHeaders 0
+Narrow klass pointer bits 32, Max shift 3
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0
+Encoding Range: [0x0000000000000000 - 0x0000000100000000), (4294967296 bytes)
+Klass Range:    [0x000000007c000000 - 0x00000000bc000000), (1073741824 bytes)
+Klass ID Range:  [2080374784 - 3154116601) (1073741817)
+No protection zone.
+
+GC Precious Log:
+ CardTable entry size: 512
+ Card Set container configuration: InlinePtr #cards 5 size 8 Array Of Cards #cards 10 size 36 Howl #buckets 4 coarsen threshold 1843 Howl Bitmap #cards 512 size 80 coarsen threshold 460 Card regions per heap region 1 cards per card region 2048
+ CPUs: 6 total, 6 available
+ Memory: 3606M
+ Large Page Support: Disabled
+ NUMA Support: Disabled
+ Compressed Oops: Enabled (32-bit)
+ Heap Region Size: 1M
+ Heap Min Capacity: 8M
+ Heap Initial Capacity: 8M
+ Heap Max Capacity: 902M
+ Pre-touch: Disabled
+ Parallel Workers: 6
+ Concurrent Workers: 2
+ Concurrent Refinement Workers: 6
+ Periodic GC: Disabled
+
+Heap:
+ garbage-first heap   total reserved 923648K, committed 8192K, used 1742K [0x00000000c7a00000, 0x0000000100000000)
+  region size 1M, 2 eden (2M), 1 survivor (1M), 0 old (0M), 0 humongous (0M), 5 free (5M)
+
+Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, TAMS=top-at-mark-start, PB=parsable bottom
+|    0|0x00000000c7a00000, 0x00000000c7a00000, 0x00000000c7b00000|  0%| F|  |TAMS 0x00000000c7a00000| PB 0x00000000c7a00000| Untracked |  0
+|    1|0x00000000c7b00000, 0x00000000c7b00000, 0x00000000c7c00000|  0%| F|  |TAMS 0x00000000c7b00000| PB 0x00000000c7b00000| Untracked |  0
+|    2|0x00000000c7c00000, 0x00000000c7c00000, 0x00000000c7d00000|  0%| F|  |TAMS 0x00000000c7c00000| PB 0x00000000c7c00000| Untracked |  0
+|    3|0x00000000c7d00000, 0x00000000c7d00000, 0x00000000c7e00000|  0%| F|  |TAMS 0x00000000c7d00000| PB 0x00000000c7d00000| Untracked |  0
+|    4|0x00000000c7e00000, 0x00000000c7eb3800, 0x00000000c7f00000| 70%| S|CS|TAMS 0x00000000c7e00000| PB 0x00000000c7e00000| Complete  |  0
+|    5|0x00000000c7f00000, 0x00000000c7f00000, 0x00000000c8000000|  0%| F|  |TAMS 0x00000000c7f00000| PB 0x00000000c7f00000| Untracked |  0
+|    6|0x00000000c8000000, 0x00000000c8032858, 0x00000000c8100000| 19%| E|CS|TAMS 0x00000000c8000000| PB 0x00000000c8000000| Complete  |  0
+|    7|0x00000000c8100000, 0x00000000c8200000, 0x00000000c8200000|100%| E|CS|TAMS 0x00000000c8100000| PB 0x00000000c8100000| Complete  |  0
+
+Card table byte_map: [0x00007cfaebb79000,0x00007cfaebd3c000] _byte_map_base: 0x00007cfaeb53c000
+Refinement table byte_map: [0x00007cfaeb9b6000,0x00007cfaebb79000] _byte_map_base: 0x00007cfaeb379000
+
+Marking Bits: (CMBitMap*) 0x00007cfaec05f450
+ Bits: [0x00007cfaeab9e000, 0x00007cfaeb9b6000)
+
+Polling page: 0x00007cfaf61e0000
+
+Metaspace:
+Metaspace        used 7833K, committed 7936K, reserved 1114112K
+ class space     used 641K, committed 704K, reserved 1048576K
+
+Usage:
+  Non-class:      7.02 MB used.
+      Class:    641.27 KB used.
+       Both:      7.65 MB used.
+
+Virtual space:
+  Non-class space:       64.00 MB reserved,       7.06 MB ( 11%) committed,  1 nodes.
+      Class space:        1.00 GB reserved,     704.00 KB ( <1%) committed,  1 nodes.
+             Both:        1.06 GB reserved,       7.75 MB ( <1%) committed. 
+
+Chunk freelists:
+   Non-Class:  8.95 MB
+       Class:  15.22 MB
+        Both:  24.17 MB
+
+MaxMetaspaceSize: unlimited
+CompressedClassSpaceSize: 1.00 GB
+Initial GC threshold: 21.00 MB
+Current GC threshold: 21.00 MB
+CDS: off
+ - commit_granule_bytes: 65536.
+ - commit_granule_words: 8192.
+ - virtual_space_node_default_size: 8388608.
+ - enlarge_chunks_in_place: 1.
+UseCompressedClassPointers 1, UseCompactObjectHeaders 0
+Narrow klass pointer bits 32, Max shift 3
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0
+Encoding Range: [0x0000000000000000 - 0x0000000100000000), (4294967296 bytes)
+Klass Range:    [0x000000007c000000 - 0x00000000bc000000), (1073741824 bytes)
+Klass ID Range:  [2080374784 - 3154116601) (1073741817)
+No protection zone.
+
+
+Internal statistics:
+
+num_allocs: 53671.
+num_deallocs: 51.
+num_allocs_from_deallocated_blocks: 126.
+num_chunks_retired: 3.
+num_allocs_failed_limit: 0.
+num_arena_births: 52.
+num_arena_deaths: 0.
+num_vsnodes_births: 2.
+num_vsnodes_deaths: 0.
+num_space_committed: 124.
+num_space_uncommitted: 0.
+num_chunks_returned_to_freelist: 0.
+num_chunks_taken_from_freelist: 55.
+num_chunk_merges: 0.
+num_chunk_splits: 41.
+num_chunks_enlarged: 54.
+num_inconsistent_stats: 0.
+
+CodeCache: size=49152Kb used=820Kb max_used=1149Kb free=48332Kb
+ bounds [0x00007cfaf05b0000, 0x00007cfaf0820000, 0x00007cfaf35b0000]
+ total_blobs=376, nmethods=24, adapters=303, full_count=0
+Compilation: enabled, stopped_count=0, restarted_count=0
+
+Compilation events (5 events):
+Event: 1.299 Thread 0x00007cfaec1973a0   23    b        com.OsGrGreen.IrreCrucible.IrreducibleBenchmark1::main (4 bytes)
+Event: 1.313 Thread 0x00007cfaec1973a0 nmethod 23 0x00007cfaf062bc88 code [0x00007cfaf062bd80, 0x00007cfaf062be00]
+Event: 1.313 Thread 0x00007cfaec1973a0   24    b        com.OsGrGreen.IrreCrucible.IrreducibleBenchmark1::meth_2 (34 bytes)
+Event: 1.446 Thread 0x00007cfaec1973a0 nmethod 24 0x00007cfaf062d708 code [0x00007cfaf062d800, 0x00007cfaf062d8e0]
+Event: 1.447 Thread 0x00007cfaec1973a0   25    b        com.OsGrGreen.IrreCrucible.IrreducibleBenchmark1::meth_1 (431 bytes)
+
+GC Heap Usage History (4 events):
+Event: 1.003 {heap Before GC invocations=0 (full 0):
+ garbage-first heap   total reserved 923648K, committed 8192K, used 1024K [0x00000000c7a00000, 0x0000000100000000)
+  region size 1M, 1 eden (1M), 0 survivor (0M), 0 old (0M), 0 humongous (0M), 7 free (7M)
+}
+Event: 1.016 {heap After GC invocations=1 (full 0):
+ garbage-first heap   total reserved 923648K, committed 8192K, used 480K [0x00000000c7a00000, 0x0000000100000000)
+  region size 1M, 0 eden (0M), 1 survivor (1M), 0 old (0M), 0 humongous (0M), 7 free (7M)
+}
+Event: 1.187 {heap Before GC invocations=1 (full 0):
+ garbage-first heap   total reserved 923648K, committed 8192K, used 1504K [0x00000000c7a00000, 0x0000000100000000)
+  region size 1M, 2 eden (2M), 1 survivor (1M), 0 old (0M), 0 humongous (0M), 5 free (5M)
+}
+Event: 1.202 {heap After GC invocations=2 (full 0):
+ garbage-first heap   total reserved 923648K, committed 8192K, used 718K [0x00000000c7a00000, 0x0000000100000000)
+  region size 1M, 0 eden (0M), 1 survivor (1M), 0 old (0M), 0 humongous (0M), 7 free (7M)
+}
+
+Metaspace Usage History (4 events):
+Event: 1.003 {metaspace Before GC invocations=0 (full 0):
+ Metaspace       used 6643K, committed 6848K, reserved 1114112K
+  class space    used 525K, committed 640K, reserved 1048576K
+}
+Event: 1.016 {metaspace After GC invocations=1 (full 0):
+ Metaspace       used 6643K, committed 6848K, reserved 1114112K
+  class space    used 525K, committed 640K, reserved 1048576K
+}
+Event: 1.187 {metaspace Before GC invocations=1 (full 0):
+ Metaspace       used 7279K, committed 7424K, reserved 1114112K
+  class space    used 580K, committed 640K, reserved 1048576K
+}
+Event: 1.202 {metaspace After GC invocations=2 (full 0):
+ Metaspace       used 7279K, committed 7424K, reserved 1114112K
+  class space    used 580K, committed 640K, reserved 1048576K
+}
+
+Dll operation events (10 events):
+Event: 0.121 Attempting to load shared library /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libjava.so
+Event: 0.121 Loaded shared library /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libjava.so
+Event: 0.687 Attempting to load shared library /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libsimdsort.so
+Event: 0.688 Loaded shared library /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libsimdsort.so
+Event: 0.737 Attempting to load shared library /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libnio.so
+Event: 0.739 Loaded shared library /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libnio.so
+Event: 0.792 Attempting to load shared library /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libnet.so
+Event: 0.792 Loaded shared library /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libnet.so
+Event: 1.296 Attempting to load shared library /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libverify.so
+Event: 1.296 Loaded shared library /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libverify.so
+
+Deoptimization events (0 events):
+No events
+
+Classes loaded (20 events):
+Event: 1.291 Loading class java/lang/Package
+Event: 1.292 Loading class java/lang/NamedPackage
+Event: 1.292 Loading class java/lang/NamedPackage done
+Event: 1.292 Loading class java/lang/Package done
+Event: 1.292 Loading class java/lang/Package$VersionInfo
+Event: 1.292 Loading class java/lang/Package$VersionInfo done
+Event: 1.292 Loading class java/io/FileCleanable
+Event: 1.293 Loading class java/io/FileCleanable done
+Event: 1.293 Loading class java/io/FileInputStream$1
+Event: 1.293 Loading class java/io/FileInputStream$1 done
+Event: 1.293 Loading class java/security/SecureClassLoader$CodeSourceKey
+Event: 1.293 Loading class java/security/SecureClassLoader$CodeSourceKey done
+Event: 1.293 Loading class java/security/SecureClassLoader$1
+Event: 1.294 Loading class java/security/SecureClassLoader$1 done
+Event: 1.294 Loading class java/security/Permissions
+Event: 1.294 Loading class java/security/PermissionCollection
+Event: 1.294 Loading class java/security/PermissionCollection done
+Event: 1.294 Loading class java/security/Permissions done
+Event: 1.295 Loading class jdk/internal/misc/MethodFinder
+Event: 1.295 Loading class jdk/internal/misc/MethodFinder done
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (17 events):
+Event: 0.927 Thread 0x00007cfaec02d180 Exception <a 'java/lang/NoSuchMethodError'{0x00000000c8158190}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial(java.lang.Object, java.lang.Object, java.lang.Object)'> (0x00000000c8158190) 
+thrown [/home/zaoshu/exjobb/jdk/src/hotspot/share/interpreter/linkResolver.cpp, line 803]
+Event: 0.937 Thread 0x00007cfaec02d180 Exception <a 'java/lang/NoSuchMethodError'{0x00000000c8169268}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial(java.lang.Object, java.lang.Object, java.lang.Object)'> (0x00000000c8169268) 
+thrown [/home/zaoshu/exjobb/jdk/src/hotspot/share/interpreter/linkResolver.cpp, line 803]
+Event: 0.944 Thread 0x00007cfaec02d180 Exception <a 'java/lang/NoSuchMethodError'{0x00000000c817b520}: 'java.lang.Object java.lang.invoke.Invokers$Holder.linkToTargetMethod(java.lang.Object, java.lang.Object, java.lang.Object)'> (0x00000000c817b520) 
+thrown [/home/zaoshu/exjobb/jdk/src/hotspot/share/interpreter/linkResolver.cpp, line 803]
+Event: 0.973 Thread 0x00007cfaec02d180 Exception <a 'java/lang/NoSuchMethodError'{0x00000000c8192710}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.lang.Object, java.lang.Object)'> (0x00000000c8192710) 
+thrown [/home/zaoshu/exjobb/jdk/src/hotspot/share/interpreter/linkResolver.cpp, line 803]
+Event: 0.976 Thread 0x00007cfaec02d180 Exception <a 'java/lang/NoSuchMethodError'{0x00000000c81a1e88}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial(java.lang.Object, java.lang.Object)'> (0x00000000c81a1e88) 
+thrown [/home/zaoshu/exjobb/jdk/src/hotspot/share/interpreter/linkResolver.cpp, line 803]
+Event: 0.978 Thread 0x00007cfaec02d180 Exception <a 'java/lang/NoSuchMethodError'{0x00000000c81aa060}: 'java.lang.Object java.lang.invoke.Invokers$Holder.linkToTargetMethod(java.lang.Object, java.lang.Object)'> (0x00000000c81aa060) 
+thrown [/home/zaoshu/exjobb/jdk/src/hotspot/share/interpreter/linkResolver.cpp, line 803]
+Event: 1.161 Thread 0x00007cfaec02d180 Exception <a 'java/lang/NoSuchMethodError'{0x00000000c7fb74a0}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.lang.Object)'> (0x00000000c7fb74a0) 
+thrown [/home/zaoshu/exjobb/jdk/src/hotspot/share/interpreter/linkResolver.cpp, line 803]
+Event: 1.169 Thread 0x00007cfaec02d180 Exception <a 'java/lang/NoSuchMethodError'{0x00000000c7fc33d0}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.lang.Object, java.lang.Object, java.lang.Object)'> (0x00000000c7fc33d0) 
+thrown [/home/zaoshu/exjobb/jdk/src/hotspot/share/interpreter/linkResolver.cpp, line 803]
+Event: 1.172 Thread 0x00007cfaec02d180 Exception <a 'java/lang/NoSuchMethodError'{0x00000000c7fcca38}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object)'> (0x00000000c7fcca38) 
+thrown [/home/zaoshu/exjobb/jdk/src/hotspot/share/interpreter/linkResolver.cpp, line 803]
+Event: 1.174 Thread 0x00007cfaec02d180 Exception <a 'java/lang/NoSuchMethodError'{0x00000000c7fd6470}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.fieldAccess(java.lang.Object, java.lang.Object)'> (0x00000000c7fd6470) 
+thrown [/home/zaoshu/exjobb/jdk/src/hotspot/share/interpreter/linkResolver.cpp, line 803]
+Event: 1.178 Thread 0x00007cfaec02d180 Exception <a 'java/lang/NoSuchMethodError'{0x00000000c7fe04c8}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial(java.lang.Object, java.lang.Object)'> (0x00000000c7fe04c8) 
+thrown [/home/zaoshu/exjobb/jdk/src/hotspot/share/interpreter/linkResolver.cpp, line 803]
+Event: 1.187 Thread 0x00007cfaec02d180 Exception <a 'java/lang/NoSuchMethodError'{0x00000000c7ffa4d0}: 'java.lang.Object java.lang.invoke.Invokers$Holder.invokeExact_MT(java.lang.Object, java.lang.Object, java.lang.Object)'> (0x00000000c7ffa4d0) 
+thrown [/home/zaoshu/exjobb/jdk/src/hotspot/share/interpreter/linkResolver.cpp, line 803]
+Event: 1.209 Thread 0x00007cfaec02d180 Exception <a 'java/lang/NoSuchMethodError'{0x00000000c8104bb0}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial(java.lang.Object)'> (0x00000000c8104bb0) 
+thrown [/home/zaoshu/exjobb/jdk/src/hotspot/share/interpreter/linkResolver.cpp, line 803]
+Event: 1.212 Thread 0x00007cfaec02d180 Exception <a 'java/lang/NoSuchMethodError'{0x00000000c811acd8}: 'java.lang.Object java.lang.invoke.Invokers$Holder.linkToTargetMethod(java.lang.Object)'> (0x00000000c811acd8) 
+thrown [/home/zaoshu/exjobb/jdk/src/hotspot/share/interpreter/linkResolver.cpp, line 803]
+Event: 1.228 Thread 0x00007cfaec02d180 Exception <a 'java/lang/NoSuchMethodError'{0x00000000c8147430}: 'int java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.lang.Object, java.lang.Object)'> (0x00000000c8147430) 
+thrown [/home/zaoshu/exjobb/jdk/src/hotspot/share/interpreter/linkResolver.cpp, line 803]
+Event: 1.232 Thread 0x00007cfaec02d180 Exception <a 'java/lang/NoSuchMethodError'{0x00000000c815e3e0}: 'int java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.lang.Object, java.lang.Object, java.lang.Object)'> (0x00000000c815e3e0) 
+thrown [/home/zaoshu/exjobb/jdk/src/hotspot/share/interpreter/linkResolver.cpp, line 803]
+Event: 1.240 Thread 0x00007cfaec02d180 Exception <a 'java/lang/NoSuchMethodError'{0x00000000c817d7a8}: 'int java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial(java.lang.Object, java.lang.Object)'> (0x00000000c817d7a8) 
+thrown [/home/zaoshu/exjobb/jdk/src/hotspot/share/interpreter/linkResolver.cpp, line 803]
+
+VM Operations (4 events):
+Event: 1.002 Executing safepoint VM operation: G1CollectForAllocation (G1 Evacuation Pause)
+Event: 1.017 Executing safepoint VM operation: G1CollectForAllocation (G1 Evacuation Pause) done
+Event: 1.187 Executing safepoint VM operation: G1CollectForAllocation (G1 Evacuation Pause)
+Event: 1.202 Executing safepoint VM operation: G1CollectForAllocation (G1 Evacuation Pause) done
+
+Memory protections (9 events):
+Event: 0.118 Protecting memory [0x00007cfaf35b0000,0x00007cfaf35b4000] with protection modes 0
+Event: 0.634 Protecting memory [0x00007cfad36ff000,0x00007cfad3703000] with protection modes 0
+Event: 0.653 Protecting memory [0x00007cfad35fe000,0x00007cfad3602000] with protection modes 0
+Event: 0.657 Protecting memory [0x00007cfad34fd000,0x00007cfad3501000] with protection modes 0
+Event: 0.677 Protecting memory [0x00007cfad33fc000,0x00007cfad3400000] with protection modes 0
+Event: 0.677 Protecting memory [0x00007cfad32fb000,0x00007cfad32ff000] with protection modes 0
+Event: 0.679 Protecting memory [0x00007cfad31fa000,0x00007cfad31fe000] with protection modes 0
+Event: 0.753 Protecting memory [0x00007cfad30eb000,0x00007cfad30ef000] with protection modes 0
+Event: 1.286 Protecting memory [0x00007cfad2ee9000,0x00007cfad2eed000] with protection modes 0
+
+Nmethod flushes (0 events):
+No events
+
+Events (9 events):
+Event: 0.219 Thread 0x00007cfaec02d180 Thread added: 0x00007cfaec02d180
+Event: 0.634 Thread 0x00007cfaec02d180 Thread added: 0x00007cfaec18dd40
+Event: 0.653 Thread 0x00007cfaec02d180 Thread added: 0x00007cfaec18f820
+Event: 0.657 Thread 0x00007cfaec02d180 Thread added: 0x00007cfaec191630
+Event: 0.677 Thread 0x00007cfaec02d180 Thread added: 0x00007cfaec193110
+Event: 0.677 Thread 0x00007cfaec02d180 Thread added: 0x00007cfaec194be0
+Event: 0.678 Thread 0x00007cfaec02d180 Thread added: 0x00007cfaec1973a0
+Event: 0.753 Thread 0x00007cfaec02d180 Thread added: 0x00007cfaec1f59b0
+Event: 1.286 Thread 0x00007cfaec02d180 Thread added: 0x00007cfaec326420
+
+
+Dynamic libraries:
+7c000000-7c090000 rw-p 00000000 00:00 0 
+7c090000-7c0c0000 ---p 00000000 00:00 0 
+7c0c0000-7c0e0000 rw-p 00000000 00:00 0 
+7c0e0000-bc000000 ---p 00000000 00:00 0 
+c7a00000-c8200000 rw-p 00000000 00:00 0 
+c8200000-100000000 ---p 00000000 00:00 0 
+5c771a364000-5c771a365000 r--p 00000000 08:30 647191                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/bin/java
+5c771a365000-5c771a366000 r-xp 00001000 08:30 647191                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/bin/java
+5c771a366000-5c771a367000 r--p 00002000 08:30 647191                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/bin/java
+5c771a367000-5c771a368000 r--p 00002000 08:30 647191                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/bin/java
+5c771a368000-5c771a369000 rw-p 00003000 08:30 647191                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/bin/java
+5c774176e000-5c77417b6000 rw-p 00000000 00:00 0                          [heap]
+7cfa98000000-7cfa98021000 rw-p 00000000 00:00 0 
+7cfa98021000-7cfa9c000000 ---p 00000000 00:00 0 
+7cfaa0000000-7cfaa0021000 rw-p 00000000 00:00 0 
+7cfaa0021000-7cfaa4000000 ---p 00000000 00:00 0 
+7cfaa4000000-7cfaa4021000 rw-p 00000000 00:00 0 
+7cfaa4021000-7cfaa8000000 ---p 00000000 00:00 0 
+7cfaa8000000-7cfaa8021000 rw-p 00000000 00:00 0 
+7cfaa8021000-7cfaac000000 ---p 00000000 00:00 0 
+7cfaac000000-7cfaac14c000 rw-p 00000000 00:00 0 
+7cfaac14c000-7cfab0000000 ---p 00000000 00:00 0 
+7cfab0000000-7cfab0021000 rw-p 00000000 00:00 0 
+7cfab0021000-7cfab4000000 ---p 00000000 00:00 0 
+7cfab4000000-7cfab4021000 rw-p 00000000 00:00 0 
+7cfab4021000-7cfab8000000 ---p 00000000 00:00 0 
+7cfab8000000-7cfab8021000 rw-p 00000000 00:00 0 
+7cfab8021000-7cfabc000000 ---p 00000000 00:00 0 
+7cfabc000000-7cfabc021000 rw-p 00000000 00:00 0 
+7cfabc021000-7cfac0000000 ---p 00000000 00:00 0 
+7cfac0000000-7cfac0021000 rw-p 00000000 00:00 0 
+7cfac0021000-7cfac4000000 ---p 00000000 00:00 0 
+7cfac4000000-7cfac4021000 rw-p 00000000 00:00 0 
+7cfac4021000-7cfac8000000 ---p 00000000 00:00 0 
+7cfac8000000-7cfac85f0000 rw-p 00000000 00:00 0 
+7cfac85f0000-7cfac8610000 rw-p 00000000 00:00 0 
+7cfac8610000-7cfac8700000 ---p 00000000 00:00 0 
+7cfac8700000-7cfac8800000 rw-p 00000000 00:00 0 
+7cfac8800000-7cfacc000000 ---p 00000000 00:00 0 
+7cfacc000000-7cfacc021000 rw-p 00000000 00:00 0 
+7cfacc021000-7cfad0000000 ---p 00000000 00:00 0 
+7cfad21be000-7cfad2ed7000 rw-p 00000000 00:00 0 
+7cfad2ed7000-7cfad2edb000 r--p 00000000 08:30 646844                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libverify.so
+7cfad2edb000-7cfad2ee3000 r-xp 00004000 08:30 646844                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libverify.so
+7cfad2ee3000-7cfad2ee6000 r--p 0000c000 08:30 646844                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libverify.so
+7cfad2ee6000-7cfad2ee8000 r--p 0000e000 08:30 646844                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libverify.so
+7cfad2ee8000-7cfad2ee9000 rw-p 00010000 08:30 646844                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libverify.so
+7cfad2ee9000-7cfad2eed000 ---p 00000000 00:00 0 
+7cfad2eed000-7cfad2fea000 rw-p 00000000 00:00 0 
+7cfad2fea000-7cfad2feb000 ---p 00000000 00:00 0 
+7cfad2feb000-7cfad30eb000 rw-p 00000000 00:00 0 
+7cfad30eb000-7cfad30ef000 ---p 00000000 00:00 0 
+7cfad30ef000-7cfad31ec000 rw-p 00000000 00:00 0 
+7cfad31ec000-7cfad31ee000 r--p 00000000 08:30 646849                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libnet.so
+7cfad31ee000-7cfad31f6000 r-xp 00002000 08:30 646849                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libnet.so
+7cfad31f6000-7cfad31f8000 r--p 0000a000 08:30 646849                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libnet.so
+7cfad31f8000-7cfad31f9000 r--p 0000b000 08:30 646849                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libnet.so
+7cfad31f9000-7cfad31fa000 rw-p 0000c000 08:30 646849                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libnet.so
+7cfad31fa000-7cfad31fe000 ---p 00000000 00:00 0 
+7cfad31fe000-7cfad32fb000 rw-p 00000000 00:00 0 
+7cfad32fb000-7cfad32ff000 ---p 00000000 00:00 0 
+7cfad32ff000-7cfad33fc000 rw-p 00000000 00:00 0 
+7cfad33fc000-7cfad3400000 ---p 00000000 00:00 0 
+7cfad3400000-7cfad34fd000 rw-p 00000000 00:00 0 
+7cfad34fd000-7cfad3501000 ---p 00000000 00:00 0 
+7cfad3501000-7cfad35fe000 rw-p 00000000 00:00 0 
+7cfad35fe000-7cfad3602000 ---p 00000000 00:00 0 
+7cfad3602000-7cfad36ff000 rw-p 00000000 00:00 0 
+7cfad36ff000-7cfad3703000 ---p 00000000 00:00 0 
+7cfad3703000-7cfad3800000 rw-p 00000000 00:00 0 
+7cfad3800000-7cfad3ae6000 r--p 00000000 08:30 16497                      /usr/lib/locale/locale-archive
+7cfad3aee000-7cfad3aef000 r--p 00000000 08:30 646876                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libsimdsort.so
+7cfad3aef000-7cfad3b27000 r-xp 00001000 08:30 646876                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libsimdsort.so
+7cfad3b27000-7cfad3b2d000 r--p 00039000 08:30 646876                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libsimdsort.so
+7cfad3b2d000-7cfad3b2e000 r--p 0003e000 08:30 646876                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libsimdsort.so
+7cfad3b2e000-7cfad3b2f000 rw-p 0003f000 08:30 646876                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libsimdsort.so
+7cfad3b2f000-7cfad3ca2000 r--p 00000000 08:30 29493                      /usr/lib/locale/C.UTF-8/LC_COLLATE
+7cfad3ca2000-7cfad3ca3000 ---p 00000000 00:00 0 
+7cfad3ca3000-7cfad3da3000 rw-p 00000000 00:00 0 
+7cfad3da3000-7cfad3da4000 ---p 00000000 00:00 0 
+7cfad3da4000-7cfad3eff000 rw-p 00000000 00:00 0 
+7cfad3eff000-7cfad3f00000 ---p 00000000 00:00 0 
+7cfad3f00000-7cfad4000000 rw-p 00000000 00:00 0 
+7cfad4000000-7cfad4021000 rw-p 00000000 00:00 0 
+7cfad4021000-7cfad8000000 ---p 00000000 00:00 0 
+7cfad8000000-7cfad8021000 rw-p 00000000 00:00 0 
+7cfad8021000-7cfadc000000 ---p 00000000 00:00 0 
+7cfadc000000-7cfadc021000 rw-p 00000000 00:00 0 
+7cfadc021000-7cfae0000000 ---p 00000000 00:00 0 
+7cfae0000000-7cfae0021000 rw-p 00000000 00:00 0 
+7cfae0021000-7cfae4000000 ---p 00000000 00:00 0 
+7cfae4000000-7cfae4021000 rw-p 00000000 00:00 0 
+7cfae4021000-7cfae8000000 ---p 00000000 00:00 0 
+7cfae800a000-7cfae8011000 r--p 00000000 08:30 646850                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libnio.so
+7cfae8011000-7cfae801a000 r-xp 00007000 08:30 646850                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libnio.so
+7cfae801a000-7cfae801e000 r--p 00010000 08:30 646850                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libnio.so
+7cfae801e000-7cfae801f000 r--p 00013000 08:30 646850                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libnio.so
+7cfae801f000-7cfae8020000 rw-p 00014000 08:30 646850                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libnio.so
+7cfae8020000-7cfae8052000 r--p 00000000 08:30 29495                      /usr/lib/locale/C.UTF-8/LC_CTYPE
+7cfae8052000-7cfae8093000 rw-p 00000000 00:00 0 
+7cfae8093000-7cfae8094000 ---p 00000000 00:00 0 
+7cfae8094000-7cfae8194000 rw-p 00000000 00:00 0 
+7cfae8194000-7cfae8195000 ---p 00000000 00:00 0 
+7cfae8195000-7cfaea89b000 rw-p 00000000 00:00 0 
+7cfaea89b000-7cfaea89c000 ---p 00000000 00:00 0 
+7cfaea89c000-7cfaea99c000 rw-p 00000000 00:00 0 
+7cfaea99c000-7cfaea99d000 ---p 00000000 00:00 0 
+7cfaea99d000-7cfaeaa9d000 rw-p 00000000 00:00 0 
+7cfaeaa9d000-7cfaeaa9e000 ---p 00000000 00:00 0 
+7cfaeaa9e000-7cfaeabbe000 rw-p 00000000 00:00 0 
+7cfaeabbe000-7cfaeb9b6000 ---p 00000000 00:00 0 
+7cfaeb9b6000-7cfaeb9ba000 rw-p 00000000 00:00 0 
+7cfaeb9ba000-7cfaebb79000 ---p 00000000 00:00 0 
+7cfaebb79000-7cfaebb7d000 rw-p 00000000 00:00 0 
+7cfaebb7d000-7cfaebd3c000 ---p 00000000 00:00 0 
+7cfaebd3c000-7cfaebd40000 rw-p 00000000 00:00 0 
+7cfaebd40000-7cfaebeff000 ---p 00000000 00:00 0 
+7cfaebeff000-7cfaec000000 rw-p 00000000 00:00 0 
+7cfaec000000-7cfaec341000 rw-p 00000000 00:00 0 
+7cfaec341000-7cfaf0000000 ---p 00000000 00:00 0 
+7cfaf000c000-7cfaf05b0000 rw-p 00000000 00:00 0 
+7cfaf05b0000-7cfaf0820000 rwxp 00000000 00:00 0 
+7cfaf0820000-7cfaf35b0000 ---p 00000000 00:00 0 
+7cfaf35b0000-7cfaf35b4000 ---p 00000000 00:00 0 
+7cfaf35b4000-7cfaf36b1000 rw-p 00000000 00:00 0 
+7cfaf36b1000-7cfaf36be000 r--p 00000000 08:30 230293                     /usr/lib/x86_64-linux-gnu/libm-2.31.so
+7cfaf36be000-7cfaf3765000 r-xp 0000d000 08:30 230293                     /usr/lib/x86_64-linux-gnu/libm-2.31.so
+7cfaf3765000-7cfaf37fe000 r--p 000b4000 08:30 230293                     /usr/lib/x86_64-linux-gnu/libm-2.31.so
+7cfaf37fe000-7cfaf37ff000 r--p 0014c000 08:30 230293                     /usr/lib/x86_64-linux-gnu/libm-2.31.so
+7cfaf37ff000-7cfaf3800000 rw-p 0014d000 08:30 230293                     /usr/lib/x86_64-linux-gnu/libm-2.31.so
+7cfaf3800000-7cfaf3b58000 r--p 00000000 08:30 646054                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/server/libjvm.so
+7cfaf3b58000-7cfaf575d000 r-xp 00358000 08:30 646054                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/server/libjvm.so
+7cfaf575d000-7cfaf5cb0000 r--p 01f5d000 08:30 646054                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/server/libjvm.so
+7cfaf5cb0000-7cfaf5cb1000 ---p 024b0000 08:30 646054                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/server/libjvm.so
+7cfaf5cb1000-7cfaf5dc4000 r--p 024b0000 08:30 646054                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/server/libjvm.so
+7cfaf5dc4000-7cfaf5df2000 rw-p 025c3000 08:30 646054                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/server/libjvm.so
+7cfaf5df2000-7cfaf5ebf000 rw-p 00000000 00:00 0 
+7cfaf5eca000-7cfaf5ecb000 r--p 00000000 08:30 29504                      /usr/lib/locale/C.UTF-8/LC_NUMERIC
+7cfaf5ecb000-7cfaf5ecc000 r--p 00000000 08:30 29507                      /usr/lib/locale/C.UTF-8/LC_TIME
+7cfaf5ecc000-7cfaf5ecd000 r--p 00000000 08:30 29502                      /usr/lib/locale/C.UTF-8/LC_MONETARY
+7cfaf5ecd000-7cfaf5ece000 r--p 00000000 08:30 29500                      /usr/lib/locale/C.UTF-8/LC_MESSAGES/SYS_LC_MESSAGES
+7cfaf5ece000-7cfaf5ecf000 r--p 00000000 08:30 29505                      /usr/lib/locale/C.UTF-8/LC_PAPER
+7cfaf5ecf000-7cfaf5ed0000 r--p 00000000 08:30 29503                      /usr/lib/locale/C.UTF-8/LC_NAME
+7cfaf5ed0000-7cfaf5ed1000 r--p 00000000 08:30 29491                      /usr/lib/locale/C.UTF-8/LC_ADDRESS
+7cfaf5ed1000-7cfaf5ed2000 r--p 00000000 08:30 29506                      /usr/lib/locale/C.UTF-8/LC_TELEPHONE
+7cfaf5ed2000-7cfaf5ed3000 r--p 00000000 08:30 29499                      /usr/lib/locale/C.UTF-8/LC_MEASUREMENT
+7cfaf5ed3000-7cfaf5eda000 r--s 00000000 08:30 230558                     /usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache
+7cfaf5eda000-7cfaf5edb000 r--p 00000000 08:30 29497                      /usr/lib/locale/C.UTF-8/LC_IDENTIFICATION
+7cfaf5edb000-7cfaf5ee0000 rw-p 00000000 00:00 0 
+7cfaf5ee0000-7cfaf5f3b000 ---p 00000000 00:00 0 
+7cfaf5f3b000-7cfaf5f47000 r--p 00000000 08:30 646845                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libjava.so
+7cfaf5f47000-7cfaf5f56000 r-xp 0000c000 08:30 646845                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libjava.so
+7cfaf5f56000-7cfaf5f5c000 r--p 0001b000 08:30 646845                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libjava.so
+7cfaf5f5c000-7cfaf5f5d000 r--p 00020000 08:30 646845                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libjava.so
+7cfaf5f5d000-7cfaf5f5e000 rw-p 00021000 08:30 646845                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libjava.so
+7cfaf5f5e000-7cfaf5f5f000 rw-p 00000000 00:00 0 
+7cfaf5f5f000-7cfaf5f63000 r--p 00000000 08:30 646847                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libjimage.so
+7cfaf5f63000-7cfaf5f77000 r-xp 00004000 08:30 646847                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libjimage.so
+7cfaf5f77000-7cfaf5f7e000 r--p 00018000 08:30 646847                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libjimage.so
+7cfaf5f7e000-7cfaf5f80000 r--p 0001e000 08:30 646847                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libjimage.so
+7cfaf5f80000-7cfaf5f81000 rw-p 00020000 08:30 646847                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libjimage.so
+7cfaf5f81000-7cfaf5f83000 r--p 00000000 08:30 230306                     /usr/lib/x86_64-linux-gnu/librt-2.31.so
+7cfaf5f83000-7cfaf5f87000 r-xp 00002000 08:30 230306                     /usr/lib/x86_64-linux-gnu/librt-2.31.so
+7cfaf5f87000-7cfaf5f89000 r--p 00006000 08:30 230306                     /usr/lib/x86_64-linux-gnu/librt-2.31.so
+7cfaf5f89000-7cfaf5f8a000 r--p 00007000 08:30 230306                     /usr/lib/x86_64-linux-gnu/librt-2.31.so
+7cfaf5f8a000-7cfaf5f8b000 rw-p 00008000 08:30 230306                     /usr/lib/x86_64-linux-gnu/librt-2.31.so
+7cfaf5f8b000-7cfaf5f8d000 rw-p 00000000 00:00 0 
+7cfaf5f8d000-7cfaf5f93000 r--p 00000000 08:30 230304                     /usr/lib/x86_64-linux-gnu/libpthread-2.31.so
+7cfaf5f93000-7cfaf5fa4000 r-xp 00006000 08:30 230304                     /usr/lib/x86_64-linux-gnu/libpthread-2.31.so
+7cfaf5fa4000-7cfaf5faa000 r--p 00017000 08:30 230304                     /usr/lib/x86_64-linux-gnu/libpthread-2.31.so
+7cfaf5faa000-7cfaf5fab000 r--p 0001c000 08:30 230304                     /usr/lib/x86_64-linux-gnu/libpthread-2.31.so
+7cfaf5fab000-7cfaf5fac000 rw-p 0001d000 08:30 230304                     /usr/lib/x86_64-linux-gnu/libpthread-2.31.so
+7cfaf5fac000-7cfaf5fb0000 rw-p 00000000 00:00 0 
+7cfaf5fb0000-7cfaf5fb1000 r--p 00000000 08:30 230292                     /usr/lib/x86_64-linux-gnu/libdl-2.31.so
+7cfaf5fb1000-7cfaf5fb3000 r-xp 00001000 08:30 230292                     /usr/lib/x86_64-linux-gnu/libdl-2.31.so
+7cfaf5fb3000-7cfaf5fb4000 r--p 00003000 08:30 230292                     /usr/lib/x86_64-linux-gnu/libdl-2.31.so
+7cfaf5fb4000-7cfaf5fb5000 r--p 00003000 08:30 230292                     /usr/lib/x86_64-linux-gnu/libdl-2.31.so
+7cfaf5fb5000-7cfaf5fb6000 rw-p 00004000 08:30 230292                     /usr/lib/x86_64-linux-gnu/libdl-2.31.so
+7cfaf5fb6000-7cfaf5fb8000 r--p 00000000 08:30 28899                      /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+7cfaf5fb8000-7cfaf5fc9000 r-xp 00002000 08:30 28899                      /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+7cfaf5fc9000-7cfaf5fcf000 r--p 00013000 08:30 28899                      /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+7cfaf5fcf000-7cfaf5fd0000 ---p 00019000 08:30 28899                      /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+7cfaf5fd0000-7cfaf5fd1000 r--p 00019000 08:30 28899                      /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+7cfaf5fd1000-7cfaf5fd2000 rw-p 0001a000 08:30 28899                      /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+7cfaf5fd2000-7cfaf5ff4000 r--p 00000000 08:30 230291                     /usr/lib/x86_64-linux-gnu/libc-2.31.so
+7cfaf5ff4000-7cfaf616c000 r-xp 00022000 08:30 230291                     /usr/lib/x86_64-linux-gnu/libc-2.31.so
+7cfaf616c000-7cfaf61ba000 r--p 0019a000 08:30 230291                     /usr/lib/x86_64-linux-gnu/libc-2.31.so
+7cfaf61ba000-7cfaf61be000 r--p 001e7000 08:30 230291                     /usr/lib/x86_64-linux-gnu/libc-2.31.so
+7cfaf61be000-7cfaf61c0000 rw-p 001eb000 08:30 230291                     /usr/lib/x86_64-linux-gnu/libc-2.31.so
+7cfaf61c0000-7cfaf61c4000 rw-p 00000000 00:00 0 
+7cfaf61c4000-7cfaf61cc000 rw-s 00000000 08:30 361003                     /tmp/hsperfdata_zaoshu/8939
+7cfaf61cc000-7cfaf61cf000 r--p 00000000 08:30 230299                     /usr/lib/x86_64-linux-gnu/libnss_files-2.31.so
+7cfaf61cf000-7cfaf61d6000 r-xp 00003000 08:30 230299                     /usr/lib/x86_64-linux-gnu/libnss_files-2.31.so
+7cfaf61d6000-7cfaf61d8000 r--p 0000a000 08:30 230299                     /usr/lib/x86_64-linux-gnu/libnss_files-2.31.so
+7cfaf61d8000-7cfaf61d9000 r--p 0000b000 08:30 230299                     /usr/lib/x86_64-linux-gnu/libnss_files-2.31.so
+7cfaf61d9000-7cfaf61da000 rw-p 0000c000 08:30 230299                     /usr/lib/x86_64-linux-gnu/libnss_files-2.31.so
+7cfaf61da000-7cfaf61e0000 rw-p 00000000 00:00 0 
+7cfaf61e0000-7cfaf61e1000 ---p 00000000 00:00 0 
+7cfaf61e1000-7cfaf61e2000 r--p 00000000 00:00 0 
+7cfaf61e2000-7cfaf61e4000 r--p 00000000 08:30 646848                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libjli.so
+7cfaf61e4000-7cfaf61ee000 r-xp 00002000 08:30 646848                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libjli.so
+7cfaf61ee000-7cfaf61f1000 r--p 0000c000 08:30 646848                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libjli.so
+7cfaf61f1000-7cfaf61f2000 ---p 0000f000 08:30 646848                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libjli.so
+7cfaf61f2000-7cfaf61f3000 r--p 0000f000 08:30 646848                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libjli.so
+7cfaf61f3000-7cfaf61f4000 rw-p 00010000 08:30 646848                     /home/zaoshu/exjobb/jdk/build/linux-x86_64-server-fastdebug/jdk/lib/libjli.so
+7cfaf61f4000-7cfaf61f6000 rw-p 00000000 00:00 0 
+7cfaf61f6000-7cfaf61f7000 r--p 00000000 08:30 230287                     /usr/lib/x86_64-linux-gnu/ld-2.31.so
+7cfaf61f7000-7cfaf621a000 r-xp 00001000 08:30 230287                     /usr/lib/x86_64-linux-gnu/ld-2.31.so
+7cfaf621a000-7cfaf6222000 r--p 00024000 08:30 230287                     /usr/lib/x86_64-linux-gnu/ld-2.31.so
+7cfaf6222000-7cfaf6223000 ---p 00000000 00:00 0 
+7cfaf6223000-7cfaf6224000 r--p 0002c000 08:30 230287                     /usr/lib/x86_64-linux-gnu/ld-2.31.so
+7cfaf6224000-7cfaf6225000 rw-p 0002d000 08:30 230287                     /usr/lib/x86_64-linux-gnu/ld-2.31.so
+7cfaf6225000-7cfaf6226000 rw-p 00000000 00:00 0 
+7ffd96b48000-7ffd96b6a000 rw-p 00000000 00:00 0                          [stack]
+7ffd96beb000-7ffd96bef000 r--p 00000000 00:00 0                          [vvar]
+7ffd96bef000-7ffd96bf1000 r-xp 00000000 00:00 0                          [vdso]
+Total number of mappings: 216
+
+JVMTI agents: none
+
+
+VM Arguments:
+jvm_args: -Xcomp -XX:-Inline -XX:-TieredCompilation -XX:CompileCommand=compileonly,com.OsGrGreen.IrreCrucible.IrreducibleBenchmark1::* -XX:+CIDispatch -XX:+TraceOptoParse 
+java_command: com/OsGrGreen/IrreCrucible/IrreducibleBenchmark1
+java_class_path (initial): .
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     bool AOTAdapterCaching                        = false                                  {diagnostic} {ergonomic}     Enable saving and restoring i2c2i adapters in AOT cache
+     bool AOTInvokeDynamicLinking                  = false                                  {diagnostic} {ergonomic}     AOT-link JVM_CONSTANT_InvokeDynamic entries in cached ConstantPools
+     bool AOTRecordTraining                        = false                                  {diagnostic} {ergonomic}     Request output of training data for improved deployment.
+     bool AOTReplayTraining                        = false                                  {diagnostic} {ergonomic}     Read training data, if available, for use in this execution
+     bool AOTStubCaching                           = false                                  {diagnostic} {ergonomic}     Enable saving and restoring stubs and code blobs in AOT cache
+     intx CICompilerCount                          = 3                                         {product} {ergonomic}     Number of compiler threads to run
+     bool CIDispatch                               = true                                      {develop} {command line}  Add Dispatcher block
+ccstrlist CompileCommand                           = compileonly,com.OsGrGreen.IrreCrucible.IrreducibleBenchmark1::*            {product} {command line} Prepend to .hotspot_compiler; e.g. log,java/lang/String.<init>
+     uint ConcGCThreads                            = 2                                         {product} {ergonomic}     Number of threads concurrent gc will use
+     uint G1ConcRefinementThreads                  = 6                                         {product} {ergonomic}     The number of parallel remembered set update threads. Will be set ergonomically by default.
+     uint G1EagerReclaimRemSetThreshold            = 10                                   {experimental} {ergonomic}     Maximum number of remembered set entries a humongous region otherwise eligible for eager reclaim may have to be a candidate for eager reclaim. Will be selected ergonomically by default.
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}     Size of the G1 regions.
+     uint G1RemSetArrayOfCardsEntries              = 10                                   {experimental} {ergonomic}     Maximum number of entries per Array of Cards card set container. Will be set ergonomically by default.
+     uint G1RemSetHowlMaxNumBuckets                = 8                                    {experimental} {ergonomic}     Maximum number of buckets per Howl card set container. The default gives at worst bitmaps of size 8k. This showed to be a good tradeoff between bitmap size (waste) and cacheability of the bucket array. Must be a power of two.
+     uint G1RemSetHowlNumBuckets                   = 4                                    {experimental} {ergonomic}     Number of buckets per Howl card set container. Must be a power of two. Will be set ergonomically by default.
+   size_t InitialHeapSize                          = 8388608                                   {product} {ergonomic}     Initial heap size (in bytes); zero means use ergonomics
+     bool Inline                                   = false                                     {product} {command line}  Enable inlining
+     bool IntelJccErratumMitigation                = false                             {ARCH diagnostic} {ergonomic}     Turn off JVM mitigations related to Intel micro code mitigations for the Intel JCC erratum
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}     Size of marking stack in bytes.
+   size_t MarkStackSizeMax                         = 536870912                                 {product} {ergonomic}     Maximum size of marking stack in bytes.
+   size_t MaxHeapSize                              = 945815552                                 {product} {ergonomic}     Maximum heap size (in bytes)
+   size_t MaxNewSize                               = 567279616                                 {product} {ergonomic}     Maximum new generation size (in bytes), max_uintx means set ergonomically
+ uint64_t MaxRAM                                   = 3781931008                                {product} {ergonomic}     (Deprecated) Real memory size (in bytes) used to set maximum heap size
+   size_t MinHeapDeltaBytes                        = 1048576                                   {product} {ergonomic}     The minimum change in heap space due to GC (in bytes)
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}     Minimum heap size (in bytes); zero means use ergonomics
+   size_t NonNMethodCodeHeapSize                   = 4096                                   {pd product} {ergonomic}     Size of code heap with non-nmethods (in bytes)
+   size_t NonProfiledCodeHeapSize                  = 0                                      {pd product} {ergonomic}     Size of code heap with non-profiled methods (in bytes)
+   size_t ProfiledCodeHeapSize                     = 0                                      {pd product} {ergonomic}     Size of code heap with profiled methods (in bytes)
+   size_t SoftMaxHeapSize                          = 945815552                              {manageable} {ergonomic}     Soft limit for maximum heap size (in bytes)
+     bool THPStackMitigation                       = false                                  {diagnostic} {ergonomic}     If THPs are unconditionally enabled on the system (mode "always"), the JVM will prevent THP from forming in thread stacks. When disabled, the absence of this mitigationallows THPs to form in thread stacks.
+     bool TieredCompilation                        = false                                  {pd product} {command line}  Enable tiered compilation
+     bool TraceOptoParse                           = true                                   {C2 develop} {command line}  Trace bytecode parse and control-flow merge
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}   Use 32-bit object references in 64-bit VM. lp64_product means flag is always constant in 32 bit VM
+     bool UseCondCardMark                          = true                                      {product} {ergonomic}     Check for already marked card before updating card table
+     bool UseFastUnorderedTimeStamps               = true                                 {experimental} {ergonomic}     Use platform unstable time where supported for timestamps only
+     bool UseG1GC                                  = true                                      {product} {ergonomic}     Use the Garbage-First garbage collector
+      int X86ICacheSync                            = 3                                 {ARCH diagnostic} {ergonomic}     Select the X86 ICache sync mechanism: -1 = auto-select; 0 = none (dangerous); 1 = CLFLUSH loop; 2 = CLFLUSHOPT loop; 3 = CLWB loop; 4 = single CPUID; 5 = single SERIALIZE. Explicitly selected mechanism will fail at startup if hardware does not support it.
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Release file:
+SOURCE=".:git:a06c6839d1b2"
+IMPLEMENTOR="N/A"
+JAVA_VERSION_DATE="2026-09-15"
+JAVA_RUNTIME_VERSION="27-internal-adhoc.zaoshu.jdk"
+OS_NAME="Linux"
+OS_ARCH="x86_64"
+LIBC="gnu"
+
+Environment Variables:
+JAVA_HOME=/home/zaoshu/.sdkman/candidates/java/current
+PATH=/home/zaoshu/.local/bin:/home/zaoshu/.nvm/versions/node/v23.7.0/bin:/home/zaoshu/.sdkman/candidates/java/current/bin:/home/zaoshu/.sdkman/candidates/gradle/current/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Program Files/Java/jdk-21/bin:/mnt/c/windows/system32:/mnt/c/windows:/mnt/c/windows/System32/Wbem:/mnt/c/windows/System32/WindowsPowerShell/v1.0/:/mnt/c/windows/System32/OpenSSH/:/mnt/c/Program Files/dotnet/:/mnt/c/ProgramData/chocolatey/bin:/mnt/c/Program Files/PuTTY/:/mnt/c/Windows/zig/zig-windows-x86_64-0.10.0-dev.709+f5068107c:/mnt/c/Program Files/Git/cmd:/mnt/c/Gradle/gradle-7.4.2/bin:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/:/mnt/c/WINDOWS/System32/OpenSSH/:/mnt/c/Program Files/Go/bin:/mnt/c/Users/ozkar/AppData/Local/Programs/Python/Python310:/mnt/c/Users/ozkar/AppData/Local/Programs/Python/Python310/lib/site-packages/pip:/mnt/c/Users/ozkar/AppData/Local/Programs/Python/Python310/lib/site-packages/:/mnt/c/Users/ozkar/AppData/Local/Programs/Python/Python310/Scripts:/mnt/c/tools/php83:/mnt/c/Program Files/Microsoft SQL Server/150/Tools/Binn/:/mnt/c/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/:/mnt/c/Program Files/CMake/bin:/mnt/c/Program Files (x86)/Heimdal/bin/:/mnt/c/Program Files/Heimdal/bin/:/mnt/c/Program Files/Secure Endpoints/NetIDMgr/:/mnt/c/Program Files/PowerShell/7/:/mnt/c/Users/ozkar/AppData/Local/Programs/Python/Python39/Scripts/:/mnt/c/Users/ozkar/AppData/Local/Programs/Python/Python39/:/mnt/c/Qt/Qt5.12.12/5.12.12/msvc2017_64/bin:/mnt/c/Users/ozkar/anaconda3:/mnt/c/Users/ozkar/anaconda3/Library/mingw-w64/bin:/mnt/c/Users/ozkar/anaconda3/Library/usr/bin:/mnt/c/Users/ozkar/anaconda3/Library/bin:/mnt/c/Users/ozkar/anaconda3/Scripts:/mnt/c/Users/ozkar/scoop/shims:/mnt/c/Users/ozkar/.cargo/bin:/mnt/c/Users/ozkar/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/ozkar/.dotnet/tools:/mnt/c/Users/ozkar/AppData/Local/Programs/Microsoft VS Code/bin:/mnt/c/texlive/2021/bin/win32:/mnt/c/Users/ozkar/go/bin:/mnt/c/Users/ozkar/AppData/Local/GitHubDesktop/bin:/mnt/c/mingw_dev_lib/bin/SDL2.dll:/mnt/c/Users/ozkar/AppData/Local/Microsoft/WindowsApps:/mnt/c/ghcup/bin:/mnt/c/ProgramData/chocolatey/lib/mingw/tools/install/mingw64/bin:/mnt/c/Users/ozkar/go/bin:/mnt/c/Program Files/PHP:/mnt/c/Program Files/PHP/ext:/mnt/c/Users/ozkar/AppData/Local/Coursier/data/bin:/mnt/c/Program Files/LLVM/bin:/mnt/c/Users/ozkar/AppData/Roaming/.commands:/mnt/c/Program Files/gnuplot/bin:/mnt/c/Users/ozkar/AppData/Local/Pandoc/:/mnt/c/Program Files (x86)/maven/bin:/snap/bin:/home/zaoshu/zig:/usr/local/go/bin:/home/zaoshu/bin
+SHELL=/bin/bash
+DISPLAY=172.21.32.1:0
+WAYLAND_DISPLAY=wayland-0
+HOSTTYPE=x86_64
+LANG=C.UTF-8
+TERM=xterm-256color
+
+Active Locale:
+LC_ALL=C.UTF-8
+LC_COLLATE=C.UTF-8
+LC_CTYPE=C.UTF-8
+LC_MESSAGES=C.UTF-8
+LC_MONETARY=C.UTF-8
+LC_NUMERIC=C.UTF-8
+LC_TIME=C.UTF-8
+
+Signal Handlers:
+   SIGSEGV: crash_handler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+    SIGBUS: crash_handler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+    SIGFPE: crash_handler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+   SIGPIPE: javaSignalHandler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+   SIGXFSZ: javaSignalHandler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+    SIGILL: crash_handler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+   SIGUSR2: SR_handler in libjvm.so, mask=00000000000000000000000000000000, flags=SA_RESTART|SA_SIGINFO, blocked
+    SIGHUP: UserHandler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+    SIGINT: UserHandler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+   SIGTERM: UserHandler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+   SIGQUIT: UserHandler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+   SIGTRAP: crash_handler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+
+
+Native Memory Tracking:
+
+(Omitting categories weighting less than 1KB)
+
+Total: reserved=2189553KB, committed=83337KB
+       malloc: 31013KB #17721, peak=30702KB #17723
+       mmap:   reserved=2158540KB, committed=52324KB
+
+-                 Java Heap (reserved=923648KB, committed=8192KB)
+                            (mmap: reserved=923648KB, committed=8192KB, at peak)
+
+-                     Class (reserved=1048690KB, committed=818KB)
+                            (classes #1042)
+                            (  instance classes #909, array classes #133)
+                            (malloc=114KB tag=Class #1424) (at peak)
+                            (mmap: reserved=1048576KB, committed=704KB, at peak)
+                            (  Metadata:   )
+                            (    reserved=65536KB, committed=7232KB)
+                            (    used=7192KB)
+                            (    waste=40KB =0.55%)
+                            (  Class space:)
+                            (    reserved=1048576KB, committed=704KB)
+                            (    used=641KB)
+                            (    waste=63KB =8.91%)
+
+-                    Thread (reserved=18528KB, committed=632KB)
+                            (threads #18)
+                            (stack: reserved=18468KB, committed=572KB, peak=572KB)
+                            (malloc=40KB tag=Thread #111) (peak=48KB #115)
+                            (arena=20KB #34) (peak=360KB #30)
+
+-                      Code (reserved=49764KB, committed=2744KB)
+                            (malloc=195KB tag=Code #6203) (peak=195KB #6210)
+                            (mmap: reserved=49536KB, committed=2516KB, at peak)
+                            (arena=33KB #1) (at peak)
+
+-                        GC (reserved=65320KB, committed=45652KB)
+                            (malloc=12588KB tag=GC #479) (peak=12604KB #512)
+                            (mmap: reserved=52732KB, committed=33064KB, at peak)
+                            (arena=0KB #0) (peak=2KB #2)
+
+-                  Compiler (reserved=979KB, committed=979KB)
+                            (malloc=75KB tag=Compiler #43) (at peak)
+                            (arena=904KB #10) (peak=1243KB #11)
+
+-                  Internal (reserved=13733KB, committed=13733KB)
+                            (malloc=13697KB tag=Internal #4371) (peak=13697KB #4372)
+                            (mmap: reserved=36KB, committed=36KB, at peak)
+
+-                     Other (reserved=10KB, committed=10KB)
+                            (malloc=10KB tag=Other #2) (at peak)
+
+-                    Symbol (reserved=2557KB, committed=2557KB)
+                            (malloc=886KB tag=Symbol #2548) (at peak)
+                            (arena=1670KB #1) (at peak)
+
+-    Native Memory Tracking (reserved=316KB, committed=316KB)
+                            (malloc=5KB tag=Native Memory Tracking #75) (at peak)
+                            (tracking overhead=312KB)
+
+-               Arena Chunk (reserved=206KB, committed=206KB)
+                            (malloc=206KB tag=Arena Chunk #123) (peak=3003KB #124)
+
+-                   Tracing (reserved=5KB, committed=5KB)
+                            (malloc=5KB tag=Tracing #27) (at peak)
+
+-                    Module (reserved=202KB, committed=202KB)
+                            (malloc=202KB tag=Module #2159) (at peak)
+
+-                 Safepoint (reserved=8KB, committed=8KB)
+                            (mmap: reserved=8KB, committed=8KB, at peak)
+
+-           Synchronization (reserved=14KB, committed=14KB)
+                            (malloc=14KB tag=Synchronization #105) (at peak)
+
+-            Serviceability (reserved=17KB, committed=17KB)
+                            (malloc=17KB tag=Serviceability #10) (at peak)
+
+-                 Metaspace (reserved=65548KB, committed=7244KB)
+                            (malloc=12KB tag=Metaspace #9) (at peak)
+                            (mmap: reserved=65536KB, committed=7232KB, at peak)
+
+-      String Deduplication (reserved=1KB, committed=1KB)
+                            (malloc=1KB tag=String Deduplication #8) (at peak)
+
+-                       JNI (reserved=8KB, committed=8KB)
+                            (malloc=8KB tag=JNI #12) (at peak)
+
+Preinit state:entries: 390 (primary: 390, empties: 7801), sum bytes: 22563, longest chain length: 1
+pre-init mallocs: 424, pre-init reallocs: 5, pre-init frees: 34
+MallocLimit: unset
+
+Compiler Memory Statistic, 10 most expensive compilations:
+ctyp  total     ra        node      comp      type      states    reglive   regsplit  regmask   superword cienv     ha        other     #nodes  result  limit     time    id    thread             method
+c2    974240    403728    197352    66440     33712     10200     0         0         984       0         261824    0         0         82      ok      1073741824 1.446  24    0x00007cfaec1973a0 com/OsGrGreen/IrreCrucible/IrreducibleBenchmark1::meth_2(()V) 
+c2    326176    181128    66440     33712     33712     10200     0         0         984       0         0         0         0         31      ok      1073741824 1.313  23    0x00007cfaec1973a0 com/OsGrGreen/IrreCrucible/IrreducibleBenchmark1::main(([Ljava/lang/String;)V) 
+Total: 2 (C1: 0, C2: 2)
+
+Periodic native trim disabled
+
+---------------  S Y S T E M  ---------------
+
+OS:
+DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=20.04
+DISTRIB_CODENAME=focal
+DISTRIB_DESCRIPTION="Ubuntu 20.04.6 LTS"
+uname: Linux DESKTOP-QHA8IL2 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64
+OS uptime: 0 days 12:45 hours
+libc: glibc 2.31 NPTL 2.31 
+rlimit (soft/hard): STACK 8192k/infinity , CORE 0k/infinity , NPROC 14387/14387 , NOFILE 1048576/1048576 , AS infinity/infinity , CPU infinity/infinity , DATA infinity/infinity , FSIZE infinity/infinity , MEMLOCK 65536k/65536k
+load average: 0.88 1.52 1.36
+
+/proc/meminfo:
+MemTotal:        3693292 kB
+MemFree:         1297148 kB
+MemAvailable:    2850680 kB
+Buffers:           30696 kB
+Cached:          1557208 kB
+SwapCached:         2056 kB
+Active:          1070432 kB
+Inactive:        1018432 kB
+Active(anon):        912 kB
+Inactive(anon):   500860 kB
+Active(file):    1069520 kB
+Inactive(file):   517572 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+SwapTotal:       1048576 kB
+SwapFree:         826076 kB
+Dirty:             12368 kB
+Writeback:             0 kB
+AnonPages:        500320 kB
+Mapped:            39016 kB
+Shmem:               784 kB
+KReclaimable:      56808 kB
+Slab:              95832 kB
+SReclaimable:      56808 kB
+SUnreclaim:        39024 kB
+KernelStack:        4432 kB
+PageTables:         5824 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     2895220 kB
+Committed_AS:    1093408 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:       26316 kB
+VmallocChunk:          0 kB
+Percpu:             2304 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:         0 kB
+FilePmdMapped:         0 kB
+Unaccepted:            0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+DirectMap4k:       31744 kB
+DirectMap2M:     1742848 kB
+DirectMap1G:    10485760 kB
+
+/sys/kernel/mm/transparent_hugepage/enabled: always [madvise] never
+/sys/kernel/mm/transparent_hugepage/hpage_pmd_size: 2097152
+/sys/kernel/mm/transparent_hugepage/shmem_enabled: always within_size advise [never] deny force
+/sys/kernel/mm/transparent_hugepage/defrag (defrag/compaction efforts parameter): always defer defer+madvise [madvise] never
+
+Process Memory:
+Virtual Size: 3414736K (peak: 3466788K)
+Resident Set Size: 78580K (peak: 78580K) (anon: 48244K, file: 30336K, shmem: 0K)
+Swapped out: 0K
+C-Heap outstanding allocations: 31774K, retained: 2173K
+glibc malloc tunables: (default)
+
+/proc/sys/kernel/threads-max (system-wide limit on the number of threads): 28775
+/proc/sys/vm/max_map_count (maximum number of memory map areas a process may have): 65530
+/proc/sys/vm/swappiness (control to define how aggressively the kernel swaps out anonymous memory): 60
+/proc/sys/kernel/pid_max (system-wide limit on number of process identifiers): 32768
+
+container information not found.
+Hyper-V virtualization detected
+Steal ticks since vm start: 0
+Steal ticks percentage since vm start:  0.000
+
+CPU: total 6 (initial active 6) (8 cores per cpu, 1 threads per core) family 23 model 96 stepping 1 microcode 0xffffffff, cx8, cmov, fxsr, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4a, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, clmul, bmi1, bmi2, adx, sha, fma, vzeroupper, clflush, clflushopt, clwb, hv, rdtscp, rdpid, f16c
+CPU Model and flags from /proc/cpuinfo:
+model name	: AMD Ryzen 5 4500U with Radeon Graphics
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip rdpid
+
+Online cpus: 0-5
+Offline cpus: 
+cache level: 1
+cache type: Data
+cache size: 32K
+cache coherency line size: 64
+cache level: 1
+cache type: Instruction
+cache size: 32K
+cache coherency line size: 64
+cache level: 2
+cache type: Unified
+cache size: 512K
+cache coherency line size: 64
+cache level: 3
+cache type: Unified
+cache size: 4096K
+cache coherency line size: 64
+BIOS frequency limitation: <Not Available>
+Frequency switch latency (ns): <Not Available>
+Available cpu frequencies: <Not Available>
+Maximum cpu frequency: <Not Available>
+Minimum cpu frequency: <Not Available>
+Current cpu frequency: <Not Available>
+Available governors: <Not Available>
+Current governor: <Not Available>
+Core performance/turbo boost: <Not Available>
+
+Memory: 4k page, physical 3693292k(2848624k free), swap 1048576k(826076k free)
+Page Sizes: 4k
+
+vm_info: OpenJDK 64-Bit Server VM (fastdebug 27-internal-adhoc.zaoshu.jdk) for linux-amd64 JRE (27-internal-adhoc.zaoshu.jdk), built on 2026-03-06T10:37:57Z with gcc 10.5.0
+
+END.

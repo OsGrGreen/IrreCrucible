@@ -3,9 +3,9 @@ JvmtiExport can_access_local_variables 0
 JvmtiExport can_hotswap_or_post_breakpoint 1
 JvmtiExport can_post_on_exceptions 0
 # 167 ciObject found
-instanceKlass com/OsGrGreen/IrreCrucible/IrreducibleBenchmark3
+instanceKlass com/OsGrGreen/IrreCrucible/IrreducibleBenchmark1
 instanceKlass jdk/internal/misc/MethodFinder
-instanceKlass com/OsGrGreen/IrreCrucible/IrreducibleBenchmark3
+instanceKlass com/OsGrGreen/IrreCrucible/IrreducibleBenchmark1
 instanceKlass java/security/PermissionCollection
 instanceKlass java/security/SecureClassLoader$1
 instanceKlass java/io/FileInputStream$1
@@ -31,22 +31,22 @@ instanceKlass java/lang/module/Resolver
 instanceKlass java/lang/module/Configuration
 instanceKlass java/util/Collections$2
 instanceKlass java/util/stream/FindOps$FindOp
-instanceKlass  @bci java/util/stream/FindOps$FindSink$OfRef <clinit> ()V 6 <appendix> argL0 ; # java/util/stream/FindOps$FindSink$OfRef$$Lambda+0x00000000820d6ed8
-instanceKlass  @bci java/util/stream/FindOps$FindSink$OfRef <clinit> ()V 0 <appendix> argL0 ; # java/util/stream/FindOps$FindSink$OfRef$$Lambda+0x00000000820d6c78
-instanceKlass  @cpi java/util/stream/FindOps$FindSink$OfRef 83 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x0000000082085c00
+instanceKlass  @bci java/util/stream/FindOps$FindSink$OfRef <clinit> ()V 6 <appendix> argL0 ; # java/util/stream/FindOps$FindSink$OfRef$$Lambda+0x000000005b0d6ed8
+instanceKlass  @bci java/util/stream/FindOps$FindSink$OfRef <clinit> ()V 0 <appendix> argL0 ; # java/util/stream/FindOps$FindSink$OfRef$$Lambda+0x000000005b0d6c78
+instanceKlass  @cpi java/util/stream/FindOps$FindSink$OfRef 83 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000000005b085c00
 instanceKlass java/util/stream/FindOps$FindSink
 instanceKlass java/util/stream/FindOps
-instanceKlass  @bci jdk/internal/module/DefaultRoots exportsAPI (Ljava/lang/module/ModuleDescriptor;)Z 9 <appendix> argL0 ; # jdk/internal/module/DefaultRoots$$Lambda+0x00000000820d61f0
+instanceKlass  @bci jdk/internal/module/DefaultRoots exportsAPI (Ljava/lang/module/ModuleDescriptor;)Z 9 <appendix> argL0 ; # jdk/internal/module/DefaultRoots$$Lambda+0x000000005b0d61f0
 instanceKlass java/util/Spliterators$IteratorSpliterator
 instanceKlass java/util/Spliterators
 instanceKlass jdk/internal/module/ModuleResolution
 instanceKlass java/util/stream/Sink$ChainedReference
-instanceKlass  @bci jdk/internal/module/DefaultRoots compute (Ljava/lang/module/ModuleFinder;Ljava/lang/module/ModuleFinder;)Ljava/util/Set; 42 <appendix> argL0 ; # jdk/internal/module/DefaultRoots$$Lambda+0x00000000820d5068
-instanceKlass  @bci jdk/internal/module/DefaultRoots compute (Ljava/lang/module/ModuleFinder;Ljava/lang/module/ModuleFinder;)Ljava/util/Set; 32 <appendix> member <vmtarget> ; # jdk/internal/module/DefaultRoots$$Lambda+0x00000000820d4e00
-instanceKlass  @cpi jdk/internal/module/DefaultRoots 140 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x0000000082085800
-instanceKlass  @bci jdk/internal/module/DefaultRoots compute (Ljava/lang/module/ModuleFinder;Ljava/lang/module/ModuleFinder;)Ljava/util/Set; 21 <appendix> argL0 ; # jdk/internal/module/DefaultRoots$$Lambda+0x00000000820d4680
-instanceKlass  @bci jdk/internal/module/DefaultRoots compute (Ljava/lang/module/ModuleFinder;Ljava/lang/module/ModuleFinder;)Ljava/util/Set; 11 <appendix> argL0 ; # jdk/internal/module/DefaultRoots$$Lambda+0x00000000820d39c8
-instanceKlass  @cpi jdk/internal/module/DefaultRoots 126 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x0000000082085400
+instanceKlass  @bci jdk/internal/module/DefaultRoots compute (Ljava/lang/module/ModuleFinder;Ljava/lang/module/ModuleFinder;)Ljava/util/Set; 42 <appendix> argL0 ; # jdk/internal/module/DefaultRoots$$Lambda+0x000000005b0d5068
+instanceKlass  @bci jdk/internal/module/DefaultRoots compute (Ljava/lang/module/ModuleFinder;Ljava/lang/module/ModuleFinder;)Ljava/util/Set; 32 <appendix> member <vmtarget> ; # jdk/internal/module/DefaultRoots$$Lambda+0x000000005b0d4e00
+instanceKlass  @cpi jdk/internal/module/DefaultRoots 140 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000000005b085800
+instanceKlass  @bci jdk/internal/module/DefaultRoots compute (Ljava/lang/module/ModuleFinder;Ljava/lang/module/ModuleFinder;)Ljava/util/Set; 21 <appendix> argL0 ; # jdk/internal/module/DefaultRoots$$Lambda+0x000000005b0d4680
+instanceKlass  @bci jdk/internal/module/DefaultRoots compute (Ljava/lang/module/ModuleFinder;Ljava/lang/module/ModuleFinder;)Ljava/util/Set; 11 <appendix> argL0 ; # jdk/internal/module/DefaultRoots$$Lambda+0x000000005b0d39c8
+instanceKlass  @cpi jdk/internal/module/DefaultRoots 126 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000000005b085400
 instanceKlass java/util/function/Predicate
 instanceKlass java/util/stream/ReduceOps$Box
 instanceKlass java/util/stream/ReduceOps$AccumulatingSink
@@ -55,38 +55,38 @@ instanceKlass java/util/stream/Sink
 instanceKlass java/util/stream/ReduceOps$ReduceOp
 instanceKlass java/util/stream/TerminalOp
 instanceKlass java/util/stream/ReduceOps
-instanceKlass  @bci java/util/stream/Collectors castingIdentity ()Ljava/util/function/Function; 0 <appendix> argL0 ; # java/util/stream/Collectors$$Lambda+0x00000000820d19c8
-instanceKlass  @bci java/util/stream/Collectors toSet ()Ljava/util/stream/Collector; 14 <appendix> argL0 ; # java/util/stream/Collectors$$Lambda+0x00000000820d1770
+instanceKlass  @bci java/util/stream/Collectors castingIdentity ()Ljava/util/function/Function; 0 <appendix> argL0 ; # java/util/stream/Collectors$$Lambda+0x000000005b0d19c8
+instanceKlass  @bci java/util/stream/Collectors toSet ()Ljava/util/stream/Collector; 14 <appendix> argL0 ; # java/util/stream/Collectors$$Lambda+0x000000005b0d1770
 instanceKlass java/util/function/BinaryOperator
-instanceKlass  @bci java/util/stream/Collectors toSet ()Ljava/util/stream/Collector; 9 <appendix> argL0 ; # java/util/stream/Collectors$$Lambda+0x00000000820d1320
+instanceKlass  @bci java/util/stream/Collectors toSet ()Ljava/util/stream/Collector; 9 <appendix> argL0 ; # java/util/stream/Collectors$$Lambda+0x000000005b0d1320
 instanceKlass java/lang/classfile/constantpool/InterfaceMethodRefEntry
-instanceKlass  @cpi java/util/stream/Collectors 1096 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x0000000082085000
+instanceKlass  @cpi java/util/stream/Collectors 1096 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000000005b085000
 instanceKlass java/util/function/BiConsumer
-instanceKlass  @bci java/util/stream/FindOps$FindSink$OfRef <clinit> ()V 0 <adapter> ; # java/lang/invoke/LambdaForm$MH+0x0000000082084c00
-instanceKlass  @bci java/util/stream/FindOps$FindSink$OfRef <clinit> ()V 0 <appendix> form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$MH+0x0000000082084800
-instanceKlass  @bci java/util/stream/Collectors toSet ()Ljava/util/stream/Collector; 4 <appendix> argL0 ; # java/util/stream/Collectors$$Lambda+0x00000000820d05b8
-instanceKlass  @cpi java/util/stream/FindOps$FindSink$OfRef 90 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x0000000082084400
+instanceKlass  @bci java/util/stream/FindOps$FindSink$OfRef <clinit> ()V 0 <adapter> ; # java/lang/invoke/LambdaForm$MH+0x000000005b084c00
+instanceKlass  @bci java/util/stream/FindOps$FindSink$OfRef <clinit> ()V 0 <appendix> form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$MH+0x000000005b084800
+instanceKlass  @bci java/util/stream/Collectors toSet ()Ljava/util/stream/Collector; 4 <appendix> argL0 ; # java/util/stream/Collectors$$Lambda+0x000000005b0d05b8
+instanceKlass  @cpi java/util/stream/FindOps$FindSink$OfRef 90 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000000005b084400
 instanceKlass java/util/stream/Collector
 instanceKlass java/util/stream/Collectors
-instanceKlass  @bci jdk/internal/reflect/DirectMethodHandleAccessor invokeImpl (Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; 41 <adapter> ; # java/lang/invoke/LambdaForm$MH+0x0000000082084000
-# instanceKlass java/lang/invoke/LambdaForm$MH+0x0000000082083c00
+instanceKlass  @bci jdk/internal/reflect/DirectMethodHandleAccessor invokeImpl (Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; 41 <adapter> ; # java/lang/invoke/LambdaForm$MH+0x000000005b084000
+# instanceKlass java/lang/invoke/LambdaForm$MH+0x000000005b083c00
 instanceKlass java/lang/invoke/LambdaFormBuffer
 instanceKlass java/lang/invoke/LambdaFormEditor$TransformKey
 instanceKlass java/lang/invoke/LambdaFormEditor
-# instanceKlass java/lang/invoke/LambdaForm$BMH+0x0000000082083800
-instanceKlass  @cpi jdk/internal/module/DefaultRoots 132 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x0000000082083400
+# instanceKlass java/lang/invoke/LambdaForm$BMH+0x000000005b083800
+instanceKlass  @cpi jdk/internal/module/DefaultRoots 132 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000000005b083400
 instanceKlass java/lang/invoke/DelegatingMethodHandle$Holder
-instanceKlass  @bci java/util/stream/FindOps$FindSink$OfRef <clinit> ()V 0 <appendix> form names 1 function resolvedHandle form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$MH+0x0000000082083000
+instanceKlass  @bci java/util/stream/FindOps$FindSink$OfRef <clinit> ()V 0 <appendix> form names 1 function resolvedHandle form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$MH+0x000000005b083000
 instanceKlass java/lang/invoke/DirectMethodHandle$2
-# instanceKlass java/lang/invoke/LambdaForm$DMH+0x0000000082082c00
-instanceKlass  @cpi java/util/stream/Collectors 1100 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x0000000082082800
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000000005b082c00
+instanceKlass  @cpi java/util/stream/Collectors 1100 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000000005b082800
 instanceKlass java/lang/invoke/ClassSpecializer$Factory
 instanceKlass java/lang/invoke/ClassSpecializer$SpeciesData
 instanceKlass java/lang/invoke/ClassSpecializer$1
 instanceKlass jdk/internal/vm/annotation/Stable
 instanceKlass jdk/internal/vm/annotation/AOTSafeClassInitializer
 instanceKlass java/lang/invoke/ClassSpecializer
-# instanceKlass java/lang/invoke/LambdaForm$DMH+0x0000000082082400
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000000005b082400
 instanceKlass jdk/internal/reflect/MethodHandleAccessorFactory$LazyStaticHolder
 instanceKlass jdk/internal/reflect/MethodHandleAccessorFactory
 instanceKlass sun/reflect/annotation/AnnotationParser
@@ -117,20 +117,20 @@ instanceKlass java/net/URLStreamHandlerFactory
 instanceKlass jdk/internal/loader/URLClassPath
 instanceKlass java/security/Principal
 instanceKlass java/lang/ClassLoader$ParallelLoaders
-instanceKlass  @bci sun/nio/fs/UnixSecureDirectoryStream close ()V 27 <appendix> member <vmtarget> ; # sun/nio/fs/UnixSecureDirectoryStream$$Lambda+0x00000000820c30a8
+instanceKlass  @bci sun/nio/fs/UnixSecureDirectoryStream close ()V 27 <appendix> member <vmtarget> ; # sun/nio/fs/UnixSecureDirectoryStream$$Lambda+0x000000005b0c30a8
 instanceKlass jdk/internal/vm/ContinuationSupport
 instanceKlass java/lang/module/ModuleDescriptor$Opens
-instanceKlass  @bci java/lang/module/ModuleDescriptor$Builder provides (Ljava/lang/module/ModuleDescriptor$Provides;)Ljava/lang/module/ModuleDescriptor$Builder; 67 <appendix> member <vmtarget> ; # java/lang/module/ModuleDescriptor$Builder$$Lambda+0x00000000820c20a0
-instanceKlass  @cpi java/lang/module/ModuleDescriptor$Builder 396 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x0000000082082000
+instanceKlass  @bci java/lang/module/ModuleDescriptor$Builder provides (Ljava/lang/module/ModuleDescriptor$Provides;)Ljava/lang/module/ModuleDescriptor$Builder; 67 <appendix> member <vmtarget> ; # java/lang/module/ModuleDescriptor$Builder$$Lambda+0x000000005b0c20a0
+instanceKlass  @cpi java/lang/module/ModuleDescriptor$Builder 396 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000000005b082000
 instanceKlass java/lang/module/ModuleDescriptor$Provides
 instanceKlass java/util/ArrayList$Itr
 instanceKlass java/lang/module/ModuleReference
 instanceKlass java/net/URI$Parser
 instanceKlass sun/nio/fs/UnixUriUtils
-instanceKlass  @bci jdk/internal/module/DefaultRoots compute (Ljava/lang/module/ModuleFinder;Ljava/lang/module/ModuleFinder;)Ljava/util/Set; 32 <adapter> ; # java/lang/invoke/LambdaForm$MH+0x0000000082081c00
-instanceKlass  @bci jdk/internal/module/DefaultRoots compute (Ljava/lang/module/ModuleFinder;Ljava/lang/module/ModuleFinder;)Ljava/util/Set; 32 <appendix> form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x0000000082081800
-instanceKlass  @bci jdk/internal/module/ModuleReferences newExplodedModule (Ljdk/internal/module/ModuleInfo$Attributes;Ljdk/internal/module/ModulePatcher;Ljava/nio/file/Path;)Ljava/lang/module/ModuleReference; 1 <appendix> member <vmtarget> ; # jdk/internal/module/ModuleReferences$$Lambda+0x00000000820c1100
-instanceKlass  @cpi java/util/stream/Collectors 1057 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x0000000082081400
+instanceKlass  @bci jdk/internal/module/DefaultRoots compute (Ljava/lang/module/ModuleFinder;Ljava/lang/module/ModuleFinder;)Ljava/util/Set; 32 <adapter> ; # java/lang/invoke/LambdaForm$MH+0x000000005b081c00
+instanceKlass  @bci jdk/internal/module/DefaultRoots compute (Ljava/lang/module/ModuleFinder;Ljava/lang/module/ModuleFinder;)Ljava/util/Set; 32 <appendix> form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000000005b081800
+instanceKlass  @bci jdk/internal/module/ModuleReferences newExplodedModule (Ljdk/internal/module/ModuleInfo$Attributes;Ljdk/internal/module/ModulePatcher;Ljava/nio/file/Path;)Ljava/lang/module/ModuleReference; 1 <appendix> member <vmtarget> ; # jdk/internal/module/ModuleReferences$$Lambda+0x000000005b0c1100
+instanceKlass  @cpi java/util/stream/Collectors 1057 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000000005b081400
 instanceKlass java/lang/module/ModuleReader
 instanceKlass jdk/internal/module/ModuleReferences
 instanceKlass jdk/internal/module/ModuleInfo$Attributes
@@ -157,13 +157,13 @@ instanceKlass sun/nio/ch/NativeThread
 instanceKlass jdk/internal/module/ModuleInfo$CountingDataInput
 instanceKlass java/io/DataInput
 instanceKlass jdk/internal/module/ModuleInfo
-instanceKlass  @bci jdk/internal/module/ModulePath readExplodedModule (Ljava/nio/file/Path;)Ljava/lang/module/ModuleReference; 30 <adapter> ; # java/lang/invoke/LambdaForm$MH+0x0000000082081000
-# instanceKlass java/lang/invoke/LambdaForm$DMH+0x0000000082080c00
+instanceKlass  @bci jdk/internal/module/ModulePath readExplodedModule (Ljava/nio/file/Path;)Ljava/lang/module/ModuleReference; 30 <adapter> ; # java/lang/invoke/LambdaForm$MH+0x000000005b081000
+# instanceKlass java/lang/invoke/LambdaForm$DMH+0x000000005b080c00
 instanceKlass java/lang/invoke/Invokers$Holder
 instanceKlass java/lang/invoke/MethodHandleImpl$1
 instanceKlass jdk/internal/access/JavaLangInvokeAccess
-instanceKlass  @bci jdk/internal/module/ModulePath readExplodedModule (Ljava/nio/file/Path;)Ljava/lang/module/ModuleReference; 30 <appendix> form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x0000000082080800
-instanceKlass  @bci jdk/internal/module/ModulePath readExplodedModule (Ljava/nio/file/Path;)Ljava/lang/module/ModuleReference; 30 <appendix> member <vmtarget> ; # jdk/internal/module/ModulePath$$Lambda+0x0000000082076998
+instanceKlass  @bci jdk/internal/module/ModulePath readExplodedModule (Ljava/nio/file/Path;)Ljava/lang/module/ModuleReference; 30 <appendix> form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000000005b080800
+instanceKlass  @bci jdk/internal/module/ModulePath readExplodedModule (Ljava/nio/file/Path;)Ljava/lang/module/ModuleReference; 30 <appendix> member <vmtarget> ; # jdk/internal/module/ModulePath$$Lambda+0x000000005b076998
 instanceKlass java/lang/invoke/TypeConvertingMethodAdapter
 instanceKlass java/lang/invoke/InnerClassLambdaMetafactory$6
 instanceKlass java/lang/invoke/InnerClassLambdaMetafactory$3
@@ -176,8 +176,8 @@ instanceKlass java/lang/invoke/InfoFromMemberName
 instanceKlass java/lang/invoke/MethodHandleInfo
 instanceKlass java/lang/invoke/AbstractValidatingLambdaMetafactory
 instanceKlass java/lang/invoke/BootstrapMethodInvoker
-instanceKlass  @cpi sun/nio/fs/UnixSecureDirectoryStream 305 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x0000000082080400
-instanceKlass  @bci java/util/stream/FindOps$FindSink$OfRef <clinit> ()V 0 <bsm> form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x0000000082080000
+instanceKlass  @cpi sun/nio/fs/UnixSecureDirectoryStream 305 form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000000005b080400
+instanceKlass  @bci java/util/stream/FindOps$FindSink$OfRef <clinit> ()V 0 <bsm> form vmentry <vmtarget> ; # java/lang/invoke/LambdaForm$DMH+0x000000005b080000
 instanceKlass jdk/internal/classfile/impl/ClassReaderImpl
 instanceKlass java/lang/classfile/ClassReader
 instanceKlass jdk/internal/classfile/impl/ClassHierarchyImpl$CachedClassHierarchyResolver$1
@@ -1064,7 +1064,7 @@ ciInstanceKlass java/lang/ScopedValue$Carrier 0 0 156 10 100 12 1 1 1 9 100 12 1
 ciInstanceKlass java/lang/NullPointerException 1 1 52 10 100 12 1 1 1 10 12 1 9 100 12 1 1 1 10 12 1 1 9 12 1 1 10 12 1 1 10 12 1 1 1 1 5 0 1 1 1 1 1 1 1 1 100 1 100 1 100 1 1 1
 ciInstanceKlass java/lang/ArithmeticException 1 1 26 10 100 12 1 1 1 10 12 1 100 1 1 1 1 5 0 1 1 1 1 1 1 1 1 1
 ciInstanceKlass java/lang/ArrayIndexOutOfBoundsException 1 1 45 10 100 12 1 1 1 10 12 1 100 1 10 8 1 10 12 1 1 10 12 1 10 12 1 1 100 1 1 1 1 5 0 1 1 1 1 1 1 1 1 1 1 1 1
-ciInstanceKlass com/OsGrGreen/IrreCrucible/IrreducibleBenchmark3 1 1 136 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 10 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 10 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 10 10 1 7 1 1 1 1 100 12 1 1 1 1 1 1 1 1 1 1 1 1 12 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 12 1 1 12 1 1
-ciMethod com/OsGrGreen/IrreCrucible/IrreducibleBenchmark3 meth_1 (Ljava/lang/Object;Ljava/lang/Object;I)I 0 0 1 0 -1
-ciMethodData com/OsGrGreen/IrreCrucible/IrreducibleBenchmark3 meth_1 (Ljava/lang/Object;Ljava/lang/Object;I)I 1 0 orig 80 0 0 0 0 0 0 0 0 0 0 0 0 9 119 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 data 111 0x1d0003 0x0 0x288 0x580007 0x0 0x190 0x0 0x5f0007 0x0 0xffffffffffffffe0 0x0 0x620003 0x0 0x138 0x8b0007 0x0 0x70 0x0 0x8e0003 0x0 0x1c0 0x9e0007 0x0 0xb0 0x0 0xa10003 0x0 0x188 0xb40007 0x0 0xffffffffffffff90 0x0 0xba0007 0x0 0x138 0x0 0xc20007 0x0 0x118 0x0 0xc50003 0x0 0xffffffffffffff30 0xde0007 0x0 0xe0 0x0 0xe10003 0x0 0xffffffffffffff30 0xe80003 0x0 0xf8 0xf20003 0x0 0xfffffffffffffe70 0x11b0007 0x0 0x90 0x0 0x1230007 0x0 0xffffffffffffff00 0x0 0x12b0007 0x0 0x88 0x0 0x12e0003 0x0 0xffffffffffffff38 0x15b0003 0x0 0xffffffffffffff88 0x1750007 0x0 0xfffffffffffffdc8 0x0 0x1780003 0x0 0x90 0x19c0007 0x0 0xfffffffffffffe58 0x0 0x1a30007 0x0 0xfffffffffffffee8 0x0 0x1ab0007 0x0 0x38 0x0 0x1ae0003 0x0 0xfffffffffffffed8 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x9 0x3 0x0 0x0 0x0 oops 0 methods 0
-compile com/OsGrGreen/IrreCrucible/IrreducibleBenchmark3 meth_1 (Ljava/lang/Object;Ljava/lang/Object;I)I -1 4 inline 1 0 -1 0 com/OsGrGreen/IrreCrucible/IrreducibleBenchmark3 meth_1 (Ljava/lang/Object;Ljava/lang/Object;I)I
+ciInstanceKlass com/OsGrGreen/IrreCrucible/IrreducibleBenchmark1 1 1 93 8 8 8 8 8 8 8 8 8 8 8 8 8 10 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 10 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 10 10 1 7 1 1 1 1 100 12 1 1 1 1 1 1 1 1 1 1 12 1 1 1 1 1 1 1 1 1 12 1 1 12 1 1
+ciMethod com/OsGrGreen/IrreCrucible/IrreducibleBenchmark1 meth_1 (IILjava/lang/Object;IILjava/lang/Object;)Ljava/lang/Object; 0 0 1 0 -1
+ciMethodData com/OsGrGreen/IrreCrucible/IrreducibleBenchmark1 meth_1 (IILjava/lang/Object;IILjava/lang/Object;)Ljava/lang/Object; 1 0 orig 80 0 0 0 0 0 0 0 0 0 0 0 0 32 116 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 data 120 0x120007 0x0 0x160 0x0 0x1a0007 0x0 0x178 0x0 0x220007 0x0 0x1f8 0x0 0x2a0007 0x0 0x58 0x0 0x320007 0x0 0x1f0 0x0 0x350003 0x0 0x160 0x530003 0x0 0x1b8 0x560003 0x0 0x218 0x5d0007 0x0 0xc8 0x0 0x650007 0x0 0x90 0x0 0x6b0007 0x0 0x70 0x0 0x6e0003 0x0 0x50 0x9e0007 0x0 0xffffffffffffff58 0x0 0xa10003 0x0 0x168 0xcf0003 0x0 0xffffffffffffff50 0xf40003 0x0 0x50 0x1040007 0x0 0xffffffffffffff08 0x0 0x1070003 0x0 0x18 0x11e0007 0x0 0xfffffffffffffed0 0x0 0x1210003 0x0 0xffffffffffffffa8 0x13f0007 0x0 0xb0 0x0 0x1420003 0x0 0xffffffffffffff40 0x14c0007 0x0 0x78 0x0 0x1530007 0x0 0xfffffffffffffe58 0x0 0x15b0007 0x0 0x38 0x0 0x15e0003 0x0 0xfffffffffffffe18 0x1a20007 0x0 0xfffffffffffffe78 0x0 0x1a90007 0x0 0xfffffffffffffe58 0x0 0x1ac0003 0x0 0xffffffffffffff10 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x9 0x6 0x0 0x0 0x0 0x0 0x0 0x0 oops 0 methods 0
+compile com/OsGrGreen/IrreCrucible/IrreducibleBenchmark1 meth_1 (IILjava/lang/Object;IILjava/lang/Object;)Ljava/lang/Object; -1 4 inline 1 0 -1 0 com/OsGrGreen/IrreCrucible/IrreducibleBenchmark1 meth_1 (IILjava/lang/Object;IILjava/lang/Object;)Ljava/lang/Object;

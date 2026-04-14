@@ -105,7 +105,7 @@ public class CrucibleBenchmarks {
       IrreducibleBenchmark11.meth_2();
     }*/
 
-  @Benchmark @BenchmarkMode(Mode.Throughput)
+  //@Benchmark @BenchmarkMode(Mode.Throughput)
   @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix"})
     public void irreducibleNodeSplitting12() {
       IrreducibleBenchmark12.meth_2();
@@ -190,7 +190,7 @@ public class CrucibleBenchmarks {
       IrreducibleBenchmark11.meth_2();
     }
 */
-  @Benchmark @BenchmarkMode(Mode.Throughput) 
+  //@Benchmark @BenchmarkMode(Mode.Throughput) 
   @Fork(value = 1)
 
     public void irreducible12() {
