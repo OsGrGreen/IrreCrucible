@@ -255,7 +255,7 @@ public class GetXMLFiles {
         }
     } 
 
-  @Benchmark @BenchmarkMode(Mode.Throughput)
+  //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=peelingstripminnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void PeelingStripMinNodesplitting(){ 
       String[] args = new String[0];
@@ -265,7 +265,7 @@ public class GetXMLFiles {
     }
 
 
-  @Benchmark @BenchmarkMode(Mode.Throughput)
+  //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testoverunrollingnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestOverunrollingNodesplitting(){ 
       String[] args = new String[0];
@@ -275,7 +275,7 @@ public class GetXMLFiles {
     }
 
 
-  @Benchmark @BenchmarkMode(Mode.Throughput)
+  //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testrceafterunrollingnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestRCEAfterUnrollingNodesplitting(){ 
       String[] args = new String[0];
@@ -285,7 +285,7 @@ public class GetXMLFiles {
     }
 
 
-  @Benchmark @BenchmarkMode(Mode.Throughput)
+  //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testunswitchpredicatecloningnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestUnswitchPredicateCloningNodesplitting(){ 
       String[] args = new String[0];
@@ -375,7 +375,7 @@ public class GetXMLFiles {
     }
 
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadmainnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void testBackEdgeLoadMainNodeSplitting(){ 
       String[] args = new String[0];
@@ -385,7 +385,7 @@ public class GetXMLFiles {
     }
 
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest1nodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestBackEdgeLoadTest1Nodesplitting(){ 
       for (int i = 0; i < iterations; i++) {
@@ -394,7 +394,7 @@ public class GetXMLFiles {
     }
 
    
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest2nodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestBackEdgeLoadTest2Nodesplitting(){ 
       for (int i = 0; i < iterations; i++) {
@@ -402,7 +402,7 @@ public class GetXMLFiles {
       }
     }
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest3nodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestBackEdgeLoadTest3Nodesplitting(){ 
       for (int i = 0; i < iterations; i++) {
@@ -411,7 +411,7 @@ public class GetXMLFiles {
     }
 
    
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest4nodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestBackEdgeLoadTest4Nodesplitting(){ 
       for (int i = 0; i < iterations; i++) {
@@ -430,7 +430,7 @@ public class GetXMLFiles {
     }
 
    
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest6nodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestBackEdgeLoadTest6Nodesplitting(){ 
       for (int i = 0; i < iterations; i++) {
@@ -438,7 +438,7 @@ public class GetXMLFiles {
       }
     }
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest7nodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestBackEdgeLoadTest7Nodesplitting(){ 
       for (int i = 0; i < iterations; i++) {
@@ -447,7 +447,7 @@ public class GetXMLFiles {
     }
 
    
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest8nodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestBackEdgeLoadTest8Nodesplitting(){ 
       for (int i = 0; i < iterations; i++) {
@@ -555,7 +555,7 @@ public class GetXMLFiles {
     }
 
    
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest6dispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestBackEdgeLoadTest6Dispatch(){ 
       for (int i = 0; i < iterations; i++) {
@@ -563,7 +563,7 @@ public class GetXMLFiles {
       }
     }
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest7dispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestBackEdgeLoadTest7Dispatch(){ 
       for (int i = 0; i < iterations; i++) {
@@ -572,7 +572,7 @@ public class GetXMLFiles {
     }
 
    
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest8dispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestBackEdgeLoadTest8Dispatch(){ 
       for (int i = 0; i < iterations; i++) {
@@ -592,7 +592,7 @@ public class GetXMLFiles {
 
 // -------------------------
 
-  @Benchmark @BenchmarkMode(Mode.Throughput)
+   //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=peelingstripminoriginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void PeelingStripMinOriginal(){ 
       String[] args = new String[0];
@@ -602,7 +602,7 @@ public class GetXMLFiles {
     }
 
 
-  @Benchmark @BenchmarkMode(Mode.Throughput)
+  //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testoverunrollingoriginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestOverunrollingOriginal(){ 
       String[] args = new String[0];
@@ -612,7 +612,7 @@ public class GetXMLFiles {
     }
 
 
-  @Benchmark @BenchmarkMode(Mode.Throughput)
+  //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testrceafterunrollingoriginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestRCEAfterUnrollingOriginal(){ 
       String[] args = new String[0];
@@ -622,7 +622,7 @@ public class GetXMLFiles {
     }
 
 
-  @Benchmark @BenchmarkMode(Mode.Throughput)
+  //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testunswitchpredicatecloningoriginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestUnswitchPredicateCloningOriginal(){ 
       String[] args = new String[0];
@@ -713,7 +713,7 @@ public class GetXMLFiles {
 
 
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadmainoriginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void testBackEdgeLoadMainOriginal(){ 
       String[] args = new String[0];
@@ -723,7 +723,7 @@ public class GetXMLFiles {
     }
 
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest1original.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestBackEdgeLoadTest1Original(){ 
       for (int i = 0; i < iterations; i++) {
@@ -732,7 +732,7 @@ public class GetXMLFiles {
     }
 
    
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest2original.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestBackEdgeLoadTest2Original(){ 
       for (int i = 0; i < iterations; i++) {
@@ -740,7 +740,7 @@ public class GetXMLFiles {
       }
     }
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest3original.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestBackEdgeLoadTest3Original(){ 
       for (int i = 0; i < iterations; i++) {
@@ -749,7 +749,7 @@ public class GetXMLFiles {
     }
 
    
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest4original.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestBackEdgeLoadTest4Original(){ 
       for (int i = 0; i < iterations; i++) {
@@ -768,7 +768,7 @@ public class GetXMLFiles {
     }
 
    
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest6original.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestBackEdgeLoadTest6Original(){ 
       for (int i = 0; i < iterations; i++) {
@@ -776,7 +776,7 @@ public class GetXMLFiles {
       }
     }
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest7original.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestBackEdgeLoadTest7Original(){ 
       for (int i = 0; i < iterations; i++) {
@@ -785,7 +785,7 @@ public class GetXMLFiles {
     }
 
    
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest8original.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
     public void TestBackEdgeLoadTest8Original(){ 
       for (int i = 0; i < iterations; i++) {
@@ -801,4 +801,4 @@ public class GetXMLFiles {
         TestBackedgeLoadArrayFillMain.test_009(r.nextBoolean()); 
       }
     }
-  }
+}
