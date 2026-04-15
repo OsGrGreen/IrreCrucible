@@ -74,7 +74,7 @@ import java.util.Arrays;
       public int iterations = 1_000;
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=cpNS.xml"})
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix"})
       public void constantPropogateNodeSplitting(){ 
         int target = 2080;
         for (int i = 0; i < iterations; i++) {
@@ -86,7 +86,7 @@ import java.util.Arrays;
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=urVecns.xml"})
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix"})
       public void unrollAndVectorizeNodeSplitting(LoopState s){ 
         int target = s.sum64;
        
@@ -98,7 +98,7 @@ import java.util.Arrays;
       }
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=urns.xml"})
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix"})
       public void fullyUnrollNodeSplitting(LoopState s){ 
         int target = s.sum16;
        
@@ -110,7 +110,7 @@ import java.util.Arrays;
       }
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=urcpns.xml"})
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix"})
       public void fullyUnrollAndConstantPropogateNodeSplitting(){ 
         int target = 136;
         for (int i = 0; i < iterations; i++) {
@@ -122,7 +122,7 @@ import java.util.Arrays;
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=emns.xml"})
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix"})
       public void emptyNodeSplitting(){ 
         int target = 0;
         for (int i = 0; i < iterations; i++) {
@@ -135,7 +135,7 @@ import java.util.Arrays;
     // Dispatcher 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=cpDis.xml"})
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
       public void constantPropogateDispatcher(){  
         int target = 2080;
         for (int i = 0; i < iterations; i++) {
@@ -147,7 +147,7 @@ import java.util.Arrays;
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=urvecdis.xml"})
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
       public void unrollAndVectorizeDispatcher(LoopState s){ 
         int target = s.sum64;
        
@@ -160,7 +160,7 @@ import java.util.Arrays;
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=urDis.xml"})
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
       public void fullyUnrollDispatcher(LoopState s){ 
         int target = s.sum16;
        
@@ -172,7 +172,7 @@ import java.util.Arrays;
       }
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=urcpDis.xml"})
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
       public void fullyUnrollAndConstantPropogateDispatcher(){   
         int target = 136;
         for (int i = 0; i < iterations; i++) {
@@ -183,8 +183,8 @@ import java.util.Arrays;
       }
 
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=emDis.xml"})
+      @Benchmark @BenchmarkMode(Mode.Throughput)
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
       public void emptyDispatcher(){ 
         int target = 0;
         for (int i = 0; i < iterations; i++) {
@@ -197,7 +197,7 @@ import java.util.Arrays;
     // Original benchmarks
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6"    , "-XX:PrintIdealGraphFile=cp.xml"})
+      @Fork(value = 1, jvmArgsAppend = {})
       public void constantPropogateOriginal(){ 
         int target = 2080;
         for (int i = 0; i < iterations; i++) {
@@ -208,7 +208,7 @@ import java.util.Arrays;
       }
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6"    , "-XX:PrintIdealGraphFile=urVec.xml"})
+      @Fork(value = 1, jvmArgsAppend = {})
       public void unrollAndVectorizeOriginal(LoopState s){  
         int target = s.sum64;
        
@@ -220,7 +220,7 @@ import java.util.Arrays;
       }
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6"    , "-XX:PrintIdealGraphFile=ur.xml"})
+      @Fork(value = 1, jvmArgsAppend = {})
       public void fullyUnrollOriginal(LoopState s){   
         int target = s.sum16;
        
@@ -232,7 +232,7 @@ import java.util.Arrays;
       }
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6"    , "-XX:PrintIdealGraphFile=urcp.xml"})
+      @Fork(value = 1, jvmArgsAppend = {})
       public void fullyUnrollAndConstantPropogateOriginal(){ 
         int target = 136;
         for (int i = 0; i < iterations; i++) {
@@ -243,7 +243,7 @@ import java.util.Arrays;
       }
     
     @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6"    , "-XX:PrintIdealGraphFile=em.xml"})
+      @Fork(value = 1, jvmArgsAppend = {})
       public void emptyOriginal(){ 
         int target = 0;
         for (int i = 0; i < iterations; i++) {

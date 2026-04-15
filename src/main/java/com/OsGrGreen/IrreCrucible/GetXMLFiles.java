@@ -75,8 +75,8 @@ public class GetXMLFiles {
       }
 
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=cpNS.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=cpNS.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
       public void constantPropogateNodeSplitting(){ 
         int target = 2080;
         for (int i = 0; i < iterations; i++) {
@@ -86,9 +86,8 @@ public class GetXMLFiles {
         }
       }
 
-
-    @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=urVecns.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=urVecns.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
       public void unrollAndVectorizeNodeSplitting(LoopState s){ 
         int target = s.sum64;
        
@@ -99,8 +98,8 @@ public class GetXMLFiles {
         }
       }
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=urns.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=urns.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
       public void fullyUnrollNodeSplitting(LoopState s){ 
         int target = s.sum16;
        
@@ -111,8 +110,8 @@ public class GetXMLFiles {
         }
       }
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=urcpns.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=urcpns.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
       public void fullyUnrollAndConstantPropogateNodeSplitting(){ 
         int target = 136;
         for (int i = 0; i < iterations; i++) {
@@ -123,8 +122,8 @@ public class GetXMLFiles {
       }
 
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=emns.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=emns.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
       public void emptyNodeSplitting(){ 
         int target = 0;
         for (int i = 0; i < iterations; i++) {
@@ -137,7 +136,7 @@ public class GetXMLFiles {
     // Dispatcher 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=cpDis.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=cpDis.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
       public void constantPropogateDispatcher(){  
         int target = 2080;
         for (int i = 0; i < iterations; i++) {
@@ -149,7 +148,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=urvecdis.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=urvecdis.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
       public void unrollAndVectorizeDispatcher(LoopState s){ 
         int target = s.sum64;
        
@@ -162,7 +161,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=urDis.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=urDis.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
       public void fullyUnrollDispatcher(LoopState s){ 
         int target = s.sum16;
        
@@ -174,7 +173,7 @@ public class GetXMLFiles {
       }
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=urcpDis.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=urcpDis.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
       public void fullyUnrollAndConstantPropogateDispatcher(){   
         int target = 136;
         for (int i = 0; i < iterations; i++) {
@@ -186,7 +185,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=emDis.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=emDis.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
       public void emptyDispatcher(){ 
         int target = 0;
         for (int i = 0; i < iterations; i++) {
@@ -198,8 +197,8 @@ public class GetXMLFiles {
 
     // Original benchmarks
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6"    , "-XX:PrintIdealGraphFile=cp.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
+      @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6"    , "-XX:PrintIdealGraphFile=cp.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
       public void constantPropogateOriginal(){ 
         int target = 2080;
         for (int i = 0; i < iterations; i++) {
@@ -209,8 +208,8 @@ public class GetXMLFiles {
         }
       }
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6"    , "-XX:PrintIdealGraphFile=urVec.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
+      @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6"    , "-XX:PrintIdealGraphFile=urVec.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
       public void unrollAndVectorizeOriginal(LoopState s){  
         int target = s.sum64;
        
@@ -221,8 +220,8 @@ public class GetXMLFiles {
         }
       }
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6"    , "-XX:PrintIdealGraphFile=ur.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
+      @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6"    , "-XX:PrintIdealGraphFile=ur.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
       public void fullyUnrollOriginal(LoopState s){   
         int target = s.sum16;
        
@@ -233,8 +232,8 @@ public class GetXMLFiles {
         }
       }
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6"    , "-XX:PrintIdealGraphFile=urcp.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
+      @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6"    , "-XX:PrintIdealGraphFile=urcp.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
       public void fullyUnrollAndConstantPropogateOriginal(){ 
         int target = 136;
         for (int i = 0; i < iterations; i++) {
@@ -244,8 +243,8 @@ public class GetXMLFiles {
         }
       }
     
-    @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6"    , "-XX:PrintIdealGraphFile=em.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+      //@Benchmark @BenchmarkMode(Mode.Throughput)
+      @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6"    , "-XX:PrintIdealGraphFile=em.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
       public void emptyOriginal(){ 
         int target = 0;
         for (int i = 0; i < iterations; i++) {
@@ -295,9 +294,9 @@ public class GetXMLFiles {
     }
 
 
-
+  /*
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtoplevelcountedloopnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtoplevelcountedloopnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testTopLevelCountedLoopNodesplitting(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -307,7 +306,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtoplevelcountedloopwithdomnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtoplevelcountedloopwithdomnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testTopLevelCountedLoopWithDomNodesplitting(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -317,7 +316,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtopleveluncountedloopnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtopleveluncountedloopnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testTopLevelUncountedLoopNodesplitting(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -327,7 +326,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtopleveluncountedloopwithdomnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtopleveluncountedloopwithdomnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testTopLevelUncountedLoopWithDomNodesplitting(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -336,7 +335,7 @@ public class GetXMLFiles {
     }
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testouterloopwithdomnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testouterloopwithdomnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testOuterLoopWithDomNodesplitting(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -346,7 +345,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testouterandinnerloopwithdomnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testouterandinnerloopwithdomnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testOuterAndInnerLoopWithDomNodesplitting(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -356,7 +355,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testouterloopwithlocalnoncallsafepointnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testouterloopwithlocalnoncallsafepointnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testOuterLoopWithLocalNonCallSafepointNodesplitting(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -366,7 +365,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testloopneedstopreservesafepointnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testloopneedstopreservesafepointnodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testLoopNeedsToPreserveSafepointNodesplitting(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -422,7 +421,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest5nodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest5nodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void TestBackEdgeLoadTest5Nodesplitting(){ 
       for (int i = 0; i < iterations; i++) {
         TestBackedgeLoadArrayFillMain.test_005(r.nextBoolean()); 
@@ -457,19 +456,19 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest9nodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest9nodesplitting.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void TestBackEdgeLoadTest9Nodesplitting(){ 
       for (int i = 0; i < iterations; i++) {
         TestBackedgeLoadArrayFillMain.test_009(r.nextBoolean()); 
       }
     }
-
+*/
 // ---------------------
 
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtoplevelcountedloopdispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtoplevelcountedloopdispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testTopLevelCountedLoopDispatch(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -479,7 +478,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtoplevelcountedloopwithdomdispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtoplevelcountedloopwithdomdispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testTopLevelCountedLoopWithDomDispatch(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -489,7 +488,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtopleveluncountedloopdispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtopleveluncountedloopdispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testTopLevelUncountedLoopDispatch(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -499,7 +498,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtopleveluncountedloopwithdomdispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtopleveluncountedloopwithdomdispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testTopLevelUncountedLoopWithDomDispatch(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -508,7 +507,7 @@ public class GetXMLFiles {
     }
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testouterloopwithdomdispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testouterloopwithdomdispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testOuterLoopWithDomDispatch(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -518,7 +517,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testouterandinnerloopwithdomdispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testouterandinnerloopwithdomdispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testOuterAndInnerLoopWithDomDispatch(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -528,7 +527,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testouterloopwithlocalnoncallsafepointdispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testouterloopwithlocalnoncallsafepointdispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testOuterLoopWithLocalNonCallSafepointDispatch(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -538,7 +537,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testloopneedstopreservesafepointdispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testloopneedstopreservesafepointdispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testLoopNeedsToPreserveSafepointDispatch(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -547,7 +546,7 @@ public class GetXMLFiles {
     }
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest5dispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest5dispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void TestBackEdgeLoadTest5Dispatch(){ 
       for (int i = 0; i < iterations; i++) {
         TestBackedgeLoadArrayFillMain.test_005(r.nextBoolean()); 
@@ -582,7 +581,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest9dispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest9dispatch.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void TestBackEdgeLoadTest9Dispatch(){ 
       for (int i = 0; i < iterations; i++) {
         TestBackedgeLoadArrayFillMain.test_009(r.nextBoolean()); 
@@ -634,7 +633,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtoplevelcountedlooporiginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtoplevelcountedlooporiginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testTopLevelCountedLoopOriginal(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -644,7 +643,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtoplevelcountedloopwithdomoriginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtoplevelcountedloopwithdomoriginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testTopLevelCountedLoopWithDomOriginal(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -654,7 +653,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtopleveluncountedlooporiginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtopleveluncountedlooporiginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testTopLevelUncountedLoopOriginal(){
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -664,7 +663,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtopleveluncountedloopwithdomoriginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testtopleveluncountedloopwithdomoriginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testTopLevelUncountedLoopWithDomOriginal(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -673,7 +672,7 @@ public class GetXMLFiles {
     }
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testouterloopwithdomoriginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testouterloopwithdomoriginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testOuterLoopWithDomOriginal(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -683,7 +682,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testouterandinnerloopwithdomoriginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testouterandinnerloopwithdomoriginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testOuterAndInnerLoopWithDomOriginal(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -693,7 +692,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testouterloopwithlocalnoncallsafepointoriginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testouterloopwithlocalnoncallsafepointoriginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testOuterLoopWithLocalNonCallSafepointOriginal(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -703,7 +702,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testloopneedstopreservesafepointoriginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testloopneedstopreservesafepointoriginal.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void testLoopNeedsToPreserveSafepointOriginal(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
       for (int i = 0; i < iterations; i++) {
@@ -760,7 +759,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest5original.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest5original.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void TestBackEdgeLoadTest5Original(){ 
       for (int i = 0; i < iterations; i++) {
         TestBackedgeLoadArrayFillMain.test_005(r.nextBoolean()); 
@@ -795,7 +794,7 @@ public class GetXMLFiles {
 
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
-    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest9original.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*"})
+    @Fork(value = 1, jvmArgsAppend = {"-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=testbackedgeloadtest9original.xml", "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"})
     public void TestBackEdgeLoadTest9Original(){ 
       for (int i = 0; i < iterations; i++) {
         TestBackedgeLoadArrayFillMain.test_009(r.nextBoolean()); 
