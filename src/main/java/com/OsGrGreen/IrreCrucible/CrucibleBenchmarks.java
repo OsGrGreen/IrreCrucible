@@ -112,7 +112,89 @@ public class CrucibleBenchmarks {
     }
 
 
+  @Benchmark @BenchmarkMode(Mode.Throughput)
+  @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix"})
+    public void irreducibleNode6() {
+      IrreducibleBenchmark6.meth_2();
+    }
+
+  // This one works...
+  @Benchmark @BenchmarkMode(Mode.Throughput)
+  @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix"})
+    public void irreducibleNode16() {
+      IrreducibleBenchmark16.meth_2();
+    }
+
+  // This one works...
+  @Benchmark @BenchmarkMode(Mode.Throughput)
+  @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix"})
+    public void irreducibleNode33() {
+      IrreducibleBenchmark33.meth_2();
+    }
+
+  @Benchmark @BenchmarkMode(Mode.Throughput)
+  @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix"})
+    public void irreducibleNode36() {
+      IrreducibleBenchmark36.meth_2();
+    }
+
+  @Benchmark @BenchmarkMode(Mode.Throughput)
+  @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix"})
+    public void irreducibleNode38() {
+      IrreducibleBenchmark38.meth_2();
+    }
+
  /* Dispatcher */
+
+
+ // 8,7,5 all fail because of deopt I think
+ // No 7, 5 fail because of my weird as way of combining the state...
+
+
+  // This one works...
+  @Benchmark @BenchmarkMode(Mode.Throughput)
+  @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
+    public void irreducibleDispatch6() {
+      IrreducibleBenchmark6.meth_2();
+    }
+
+  // This one works...
+  @Benchmark @BenchmarkMode(Mode.Throughput)
+  @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
+    public void irreducibleDispatch16() {
+      IrreducibleBenchmark16.meth_2();
+    }
+
+  // This one works...
+  @Benchmark @BenchmarkMode(Mode.Throughput)
+  @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
+    public void irreducibleDispatch33() {
+      IrreducibleBenchmark33.meth_2();
+    }
+
+  @Benchmark @BenchmarkMode(Mode.Throughput)
+  @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
+    public void irreducibleDispatch36() {
+      IrreducibleBenchmark36.meth_2();
+    }
+
+  @Benchmark @BenchmarkMode(Mode.Throughput)
+  @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
+    public void irreducibleDispatch38() {
+      IrreducibleBenchmark38.meth_2();
+    }
+
+  //@Benchmark @BenchmarkMode(Mode.Throughput) -- infinite loop ?
+  @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
+    public void irreducibleDispatch21() {
+      // IrreducibleBenchmark21.meth_2();
+  }
+
+  //@Benchmark @BenchmarkMode(Mode.Throughput)
+  @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
+    public void irreducibleDispatch12() {
+      IrreducibleBenchmark38.meth_2();
+    }
 /*
   @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
@@ -124,6 +206,8 @@ public class CrucibleBenchmarks {
     public void irreducible5Dispatch() {
       IrreducibleBenchmark5.meth_2();
     }
+
+    
   // Original benchmarks 
 
  @Benchmark @BenchmarkMode(Mode.Throughput)
@@ -195,6 +279,39 @@ public class CrucibleBenchmarks {
 
     public void irreducible12() {
       IrreducibleBenchmark12.meth_2();
+    }
+
+
+      @Benchmark @BenchmarkMode(Mode.Throughput)
+  @Fork(value = 1)
+    public void irreducibleBase6() {
+      IrreducibleBenchmark6.meth_2();
+    }
+
+  // This one works...
+  @Benchmark @BenchmarkMode(Mode.Throughput)
+  @Fork(value = 1)
+    public void irreducibleBase16() {
+      IrreducibleBenchmark16.meth_2();
+    }
+
+  // This one works...
+  @Benchmark @BenchmarkMode(Mode.Throughput)
+  @Fork(value = 1)
+    public void irreducibleBase33() {
+      IrreducibleBenchmark33.meth_2();
+    }
+
+  @Benchmark @BenchmarkMode(Mode.Throughput)
+  @Fork(value = 1)
+    public void irreducibleBase36() {
+      IrreducibleBenchmark36.meth_2();
+    }
+
+  @Benchmark @BenchmarkMode(Mode.Throughput)
+  @Fork(value = 1)
+    public void irreducibleBase38() {
+      IrreducibleBenchmark38.meth_2();
     }
    
 }

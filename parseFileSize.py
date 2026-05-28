@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 TARGET_PACKAGE = "com.OsGrGreen.IrreCrucible."
-TARGET_PREFIX = "com.OsGrGreen.IrreCrucible.GetFileSizes."
+TARGET_PREFIX = "com.OsGrGreen.IrreCrucible.GetXMLFiles."
 
 
 @dataclass

@@ -87,15 +87,6 @@ import java.util.Random;
 )
 public class GetFileSizes {
 
-    /**
-     * Drives which CI mode is active for this fork.
-     * JMH passes the selected value to the forked JVM via -D, but we use it
-     * in @Setup to validate/log the mode. The actual JVM flag is injected via
-     * the per-param jvmArgsAppend defined on each benchmark method.
-     */
-    @Param({"Original", "CIIrrFix", "CIDispatch"})
-    public String ciMode;
-
     public int iterations = 1_000;
     public Random r = new Random();
 
@@ -127,11 +118,7 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-            "-XX:+UnlockDiagnosticVMOptions",
-    "-XX:-TieredCompilation", 
-            "-XX:+CITime",
-            "-XX:+PrintAssembly",
-            "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*",
         // CI-mode flag: inject the correct one based on @Param at fork time.
         // We use a JVM flag that is a no-op for "Original" and the real flag
         // for the other two modes.  Because @Param controls which value JMH
@@ -151,12 +138,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIDispatch"
+        "-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIDispatch"
     })
     public void constantPropogateCIDispatch() {
         int target = 2080;
@@ -169,11 +152,7 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"
+        "-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
     })
     public void constantPropogateOriginal() {
         int target = 2080;
@@ -188,12 +167,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIIrrFix"
+        "-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIIrrFix"
     })
     public void unrollAndVectorizeCIIrrFix(LoopState s) {
         int target = s.sum64;
@@ -206,12 +181,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIDispatch"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIDispatch"
     })
     public void unrollAndVectorizeCIDispatch(LoopState s) {
         int target = s.sum64;
@@ -224,11 +195,7 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"
+        "-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
     })
     public void unrollAndVectorizeOriginal(LoopState s) {
         int target = s.sum64;
@@ -243,12 +210,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIIrrFix"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIIrrFix"
     })
     public void fullyUnrollCIIrrFix(LoopState s) {
         int target = s.sum16;
@@ -261,12 +224,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIDispatch"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIDispatch"
     })
     public void fullyUnrollCIDispatch(LoopState s) {
         int target = s.sum16;
@@ -279,11 +238,7 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"
+        "-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
     })
     public void fullyUnrollOriginal(LoopState s) {
         int target = s.sum16;
@@ -298,12 +253,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIIrrFix"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIIrrFix"
     })
     public void fullyUnrollAndConstantPropogateCIIrrFix() {
         int target = 136;
@@ -316,12 +267,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIDispatch"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIDispatch"
     })
     public void fullyUnrollAndConstantPropogateCIDispatch() {
         int target = 136;
@@ -334,11 +281,7 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"
+        "-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
     })
     public void fullyUnrollAndConstantPropogateOriginal() {
         int target = 136;
@@ -353,12 +296,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIIrrFix"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIIrrFix"
     })
     public void emptyCIIrrFix() {
         int target = 0;
@@ -371,12 +310,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIDispatch"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIDispatch"
     })
     public void emptyCIDispatch() {
         int target = 0;
@@ -389,11 +324,7 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"
+        "-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
     })
     public void emptyOriginal() {
         int target = 0;
@@ -412,12 +343,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIIrrFix"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIIrrFix"
     })
     public void testTopLevelCountedLoopCIIrrFix() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -428,12 +355,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIDispatch"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIDispatch"
     })
     public void testTopLevelCountedLoopCIDispatch() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -444,11 +367,7 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"
+        "-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
     })
     public void testTopLevelCountedLoopOriginal() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -461,12 +380,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIIrrFix"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIIrrFix"
     })
     public void testTopLevelCountedLoopWithDomCIIrrFix() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -477,12 +392,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIDispatch"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIDispatch"
     })
     public void testTopLevelCountedLoopWithDomCIDispatch() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -493,11 +404,7 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"
+        "-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
     })
     public void testTopLevelCountedLoopWithDomOriginal() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -510,12 +417,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIIrrFix"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIIrrFix"
     })
     public void testTopLevelUncountedLoopCIIrrFix() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -526,12 +429,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIDispatch"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIDispatch"
     })
     public void testTopLevelUncountedLoopCIDispatch() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -542,11 +441,7 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"
+        "-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
     })
     public void testTopLevelUncountedLoopOriginal() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -559,12 +454,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIIrrFix"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIIrrFix"
     })
     public void testTopLevelUncountedLoopWithDomCIIrrFix() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -575,12 +466,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIDispatch"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIDispatch"
     })
     public void testTopLevelUncountedLoopWithDomCIDispatch() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -591,11 +478,7 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"
+        "-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
     })
     public void testTopLevelUncountedLoopWithDomOriginal() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -608,12 +491,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIIrrFix"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIIrrFix"
     })
     public void testOuterLoopWithDomCIIrrFix() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -624,12 +503,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIDispatch"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIDispatch"
     })
     public void testOuterLoopWithDomCIDispatch() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -640,11 +515,7 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"
+        "-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
     })
     public void testOuterLoopWithDomOriginal() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -657,12 +528,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIIrrFix"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIIrrFix"
     })
     public void testOuterAndInnerLoopWithDomCIIrrFix() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -673,12 +540,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIDispatch"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIDispatch"
     })
     public void testOuterAndInnerLoopWithDomCIDispatch() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -689,11 +552,7 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"
+        "-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
     })
     public void testOuterAndInnerLoopWithDomOriginal() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -706,12 +565,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIIrrFix"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIIrrFix"
     })
     public void testOuterLoopWithLocalNonCallSafepointCIIrrFix() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -722,12 +577,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIDispatch"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIDispatch"
     })
     public void testOuterLoopWithLocalNonCallSafepointCIDispatch() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -738,11 +589,7 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"
+        "-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
     })
     public void testOuterLoopWithLocalNonCallSafepointOriginal() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -755,12 +602,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIIrrFix"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIIrrFix"
     })
     public void testLoopNeedsToPreserveSafepointCIIrrFix() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -771,12 +614,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIDispatch"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIDispatch"
     })
     public void testLoopNeedsToPreserveSafepointCIDispatch() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -787,11 +626,7 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"
+        "-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
     })
     public void testLoopNeedsToPreserveSafepointOriginal() {
         TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -808,12 +643,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIIrrFix"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIIrrFix"
     })
     public void testBackEdgeLoad5CIIrrFix() {
         for (int i = 0; i < iterations; i++) {
@@ -823,12 +654,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIDispatch"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIDispatch"
     })
     public void testBackEdgeLoad5CIDispatch() {
         for (int i = 0; i < iterations; i++) {
@@ -838,11 +665,7 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"
+        "-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
     })
     public void testBackEdgeLoad5Original() {
         for (int i = 0; i < iterations; i++) {
@@ -854,12 +677,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIIrrFix"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIIrrFix"
     })
     public void testBackEdgeLoad9CIIrrFix() {
         for (int i = 0; i < iterations; i++) {
@@ -869,12 +688,8 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*",
-        "-XX:+CIDispatch"
+"-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
+        ,"-XX:+CIDispatch"
     })
     public void testBackEdgeLoad9CIDispatch() {
         for (int i = 0; i < iterations; i++) {
@@ -884,11 +699,7 @@ public class GetFileSizes {
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {
-        "-XX:+UnlockDiagnosticVMOptions",
- "-XX:-TieredCompilation", 
-        "-XX:+CITime",
-        "-XX:+PrintAssembly",
-        "-XX:CompileCommand=compileonly,com/OsGrGreen/IrreCrucible/*.*"
+        "-XX:+CountOpts", "-XX:-Inline", "-XX:+PrintIdealNodeCount","-XX:CompileCommand=printassembly,com/OsGrGreen/IrreCrucible/*.*"
     })
     public void testBackEdgeLoad9Original() {
         for (int i = 0; i < iterations; i++) {

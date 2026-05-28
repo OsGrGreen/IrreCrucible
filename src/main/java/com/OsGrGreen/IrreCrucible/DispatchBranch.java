@@ -66,8 +66,8 @@ import java.util.Arrays;
             switch(path) {
               case "Only one": 
                 Arrays.fill(array, r.nextInt(5));
-                for (int i = 0; i < 5; i++) {
-                  array[i] = i;
+                for (int i = 0; i < iterations / 1000; i++) {
+                  array[i] = i % 5;
                 }
                 break;
 
@@ -75,8 +75,8 @@ import java.util.Arrays;
                 for (int i = 0; i < array.length; i++){
                   array[i] = r.nextInt(2);
                 }
-                for (int i = 0; i < 5; i++) {
-                  array[i] = i;
+                for (int i = 0; i < iterations / 1000; i++) {
+                  array[i] = i % 5;
                 }
                 break;
 
@@ -85,8 +85,8 @@ import java.util.Arrays;
                   array[i] = r.nextInt(3);
                 }
 
-                for (int i = 0; i < 5; i++) {
-                  array[i] = i;
+                for (int i = 0; i < iterations / 1000; i++) {
+                  array[i] = i % 5;
                 }
                 break;
 
@@ -95,8 +95,8 @@ import java.util.Arrays;
                   array[i] = r.nextInt(4);
                 }
 
-                for (int i = 0; i < 5; i++) {
-                  array[i] = i;
+                for (int i = 0; i < iterations / 1000; i++) {
+                  array[i] = i % 5;
                 }
                 break;
 
@@ -105,8 +105,8 @@ import java.util.Arrays;
                   array[i] = r.nextInt(5);
                 }
 
-                for (int i = 0; i < 5; i++) {
-                  array[i] = i;
+                for (int i = 0; i < iterations / 1000; i++) {
+                  array[i] = i % 5;
                 }
             }
           }
@@ -114,16 +114,40 @@ import java.util.Arrays;
 
 
     @Param({"Only one", "Two random", "Three random", "Four random", "All random"})
-      public static String path;
+    public static String path;
     public static int iterations = 10_000;
 
 
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
-      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch","-XX:PrintIdealGraphLevel=6", "-XX:PrintIdealGraphFile=DispatchStalling.xml"})
-      public int constantPropogateNodeSplitting(LoopState s){ 
+      @Benchmark @BenchmarkMode(Mode.Throughput)
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
+      public int DispatchPrediction(LoopState s){ 
         int target = 0;
-        for (int i = 0; i < iterations; i++) {
+        for (int i = 0; i < iterations / 100; i++) {
+          int path = s.array[i]; 
+          int sum = DispatchBenchmarks.testDispatch(path, iterations);
+          target += sum;
+        }
+        return target;
+      }
+
+      @Benchmark @BenchmarkMode(Mode.Throughput)
+      @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix"})
+      public int DispatchPredictionNodeSplitting(LoopState s){ 
+        int target = 0;
+        for (int i = 0; i < iterations / 100; i++) {
+          int path = s.array[i]; 
+          int sum = DispatchBenchmarks.testDispatch(path, iterations);
+          target += sum;
+        }
+        return target;
+      }
+
+      @Benchmark @BenchmarkMode(Mode.Throughput)
+      @Fork(value = 1, jvmArgsAppend = {})
+      public int DispatchPredictionOg(LoopState s){ 
+        int target = 0;
+        for (int i = 0; i < iterations / 100; i++) {
           int path = s.array[i]; 
           int sum = DispatchBenchmarks.testDispatch(path, iterations);
           target += sum;

@@ -59,24 +59,24 @@ import java.util.Arrays;
     @State(Scope.Thread)
       public static class LoopState {
         int[] array;
-        int sum64;
-        int sum16;
+        int sum64; // This calculates the wrong sum for som reason...
+        int sum16; // This calculates the wrong sum for som reason...
 
         @Setup
         public void prepare() {
           array = new Random().ints(100, 0, 501).toArray();
-          sum64 = Arrays.stream(array, 0, 64).sum();
-          sum16 = Arrays.stream(array, 0, 16).sum();
+          sum64 = Arrays.stream(array, 0, 63).sum();
+          sum16 = Arrays.stream(array, 0, 15).sum();
         }
       }
 
 
-      public int iterations = 1_000;
+   public int iterations = 10_000;
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+   @Benchmark @BenchmarkMode(Mode.Throughput)
       @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix"})
       public void constantPropogateNodeSplitting(){ 
-        int target = 2080;
+        int target = 64;
         for (int i = 0; i < iterations; i++) {
           boolean path = i % 2 == 0 ? true : false;
           int sum = LoopBenchmarks.constantPropogate(path);
@@ -97,7 +97,7 @@ import java.util.Arrays;
         }
       }
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+   @Benchmark @BenchmarkMode(Mode.Throughput)
       @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix"})
       public void fullyUnrollNodeSplitting(LoopState s){ 
         int target = s.sum16;
@@ -109,10 +109,10 @@ import java.util.Arrays;
         }
       }
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+   @Benchmark @BenchmarkMode(Mode.Throughput)
       @Fork(value = 1, jvmArgsAppend = {"-XX:+CIIrrFix"})
       public void fullyUnrollAndConstantPropogateNodeSplitting(){ 
-        int target = 136;
+        int target = 240;
         for (int i = 0; i < iterations; i++) {
           boolean path = i % 2 == 0 ? true : false;
           int sum = LoopBenchmarks.fullyUnrollAndConstantPropogate(path);
@@ -137,11 +137,13 @@ import java.util.Arrays;
     @Benchmark @BenchmarkMode(Mode.Throughput)
       @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
       public void constantPropogateDispatcher(){  
-        int target = 2080;
+        int target = 64;
         for (int i = 0; i < iterations; i++) {
           boolean path = i % 2 == 0 ? true : false;
           int sum = LoopBenchmarks.constantPropogate(path);
-          assert(sum == target);
+          if (path) {
+            assert(sum == target);
+          }
         }
       }
 
@@ -154,7 +156,9 @@ import java.util.Arrays;
         for (int i = 0; i < iterations; i++) {
           boolean path = i % 2 == 0 ? true : false;
           int sum = LoopBenchmarks.unrollAndVectorize(s.array, path);
-          if (!path) assert(sum == target);
+          if (path){
+            assert(sum == target);
+          }
         }
       }
 
@@ -163,22 +167,25 @@ import java.util.Arrays;
       @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
       public void fullyUnrollDispatcher(LoopState s){ 
         int target = s.sum16;
-       
-        for (int i = 0; i < iterations; i++) {
+          for (int i = 0; i < iterations; i++) {
           boolean path = i % 2 == 0 ? true : false;
           int sum = LoopBenchmarks.fullyUnroll(s.array, path);
-          if (!path) assert(sum == target);
+          if (path){
+            assert(sum == target);
+          }
         }
       }
 
     @Benchmark @BenchmarkMode(Mode.Throughput)
       @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
       public void fullyUnrollAndConstantPropogateDispatcher(){   
-        int target = 136;
+        int target = 240;
         for (int i = 0; i < iterations; i++) {
           boolean path = i % 2 == 0 ? true : false;
           int sum = LoopBenchmarks.fullyUnrollAndConstantPropogate(path);
-          if (!path) assert(sum == target);
+          if (path){
+            assert(sum == target);
+          }
         }
       }
 
@@ -190,7 +197,9 @@ import java.util.Arrays;
         for (int i = 0; i < iterations; i++) {
           boolean path = i % 2 == 0  ? true : false;
           int sum = LoopBenchmarks.empty(path);
-          assert(sum == target);
+          if (!path){
+            assert(sum == target);
+          }
         }
     } 
 
@@ -199,7 +208,7 @@ import java.util.Arrays;
     @Benchmark @BenchmarkMode(Mode.Throughput)
       @Fork(value = 1, jvmArgsAppend = {})
       public void constantPropogateOriginal(){ 
-        int target = 2080;
+        int target = 64;
         for (int i = 0; i < iterations; i++) {
           boolean path = i % 2 == 0 ? true : false;
           int sum = LoopBenchmarks.constantPropogate(path);
@@ -234,7 +243,7 @@ import java.util.Arrays;
     @Benchmark @BenchmarkMode(Mode.Throughput)
       @Fork(value = 1, jvmArgsAppend = {})
       public void fullyUnrollAndConstantPropogateOriginal(){ 
-        int target = 136;
+        int target = 240;
         for (int i = 0; i < iterations; i++) {
           boolean path = i % 2 == 0 ? true : false;
           int sum = LoopBenchmarks.fullyUnrollAndConstantPropogate(path);

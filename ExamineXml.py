@@ -3,36 +3,71 @@ import csv
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 import sys
+import re
+
+def normalize_loop_phase(name):
+    """
+    Convert:
+      Before Iter GVN 4
+      After Iter GVN 4
+      After Iter GVN Step 2: 38 ConI
+
+    into:
+      Iter GVN 4
+    """
+    name = re.sub(r"^(Before|After)\s+", "", name)
+    name = re.sub(r"\s+Step.*$", "", name)
+    return name.strip()
+
+
+
+def count_between(phases, start_name, end_name):
+    active = False
+    count = 0
+
+    for p in phases:
+        if p == start_name:
+            active = True
+            continue
+
+        if p == end_name:
+            break
+
+        if active:
+            count += 1
+
+    return count
+
+def count_loop_opts(phases):
+    active = False
+    seen = set()
+
+    for p in phases:
+        if p == "Before Loop Optimizations":
+            active = True
+            continue
+
+        if p == "After Loop Optimizations":
+            break
+
+        if active:
+            norm = normalize_loop_phase(p)
+            seen.add(norm)
+
+    return len(seen)
 
 # -----------------------------
 # Data model
 # -----------------------------
 
-class Node:
-    def __init__(self, node_id, name):
-        self.id = node_id
-        self.name = name
-
-
-class Graph:
-    def __init__(self, name):
-        self.name = name
-        self.nodes = {}
-
-    def add_node(self, node):
-        self.nodes[node.id] = node
-
-    def node_count(self):
-        return len(self.nodes)
-
 
 class Group:
     def __init__(self, method_name):
         self.method_name = method_name
-        self.graphs = {}
+        self.graph_order = []
 
-    def add_graph(self, graph):
-        self.graphs[graph.name] = graph
+    def add_phase(self, phase_name):
+        self.graph_order.append(phase_name)
 
 
 # -----------------------------
@@ -50,19 +85,6 @@ def get_property(properties_elem, name):
     return None
 
 
-def parse_graph(graph_elem):
-    graph = Graph(graph_elem.get("name"))
-
-    nodes_elem = graph_elem.find("nodes")
-    if nodes_elem is None:
-        return graph
-
-    for node_elem in nodes_elem.findall("node"):
-        node_id = node_elem.get("id")
-        node_name = node_elem.get("name", "unknown")
-        graph.add_node(Node(node_id, node_name))
-
-    return graph
 
 def parse_group(group_elem):
     props = group_elem.find("properties")
@@ -70,21 +92,15 @@ def parse_group(group_elem):
     method_name = get_property(props, "name")
     osr_value = get_property(props, "osr")
 
-    # Skip OSR compilations
     if osr_value is not None:
         return None
 
     group = Group(method_name)
 
-    wanted_phases = {"After Parsing", "Final Code"}
-
     for graph_elem in group_elem.findall("graph"):
-        graph_name = graph_elem.get("name")
-
-        if graph_name not in wanted_phases:
-            continue
-
-        group.add_graph(parse_graph(graph_elem))
+        phase_name = graph_elem.get("name")
+        if phase_name:
+            group.add_phase(phase_name)
 
     return group
 
@@ -148,10 +164,8 @@ def main():
         writer.writerow([
             "File",
             "Method",
-            "After Parsing Nodes",
-            "Final Code Nodes",
-            "Added Nodes",
-            "Removed Nodes"
+            "Total Optimize Phases",
+            "Loop Optimization Phases"
         ])
 
         count = 0
@@ -171,25 +185,21 @@ def main():
                 if should_skip(group.method_name):
                     continue
 
-                g1 = group.graphs.get("After Parsing")
-                g2 = group.graphs.get("Final Code")
+                phases = group.graph_order
 
-                parsing_nodes = g1.node_count() if g1 else ""
-                final_nodes = g2.node_count() if g2 else ""
+                total_phases = count_between(
+                    phases,
+                    "After Parsing",
+                    "Optimize Finished"
+                )
 
-                added = ""
-                removed = ""
-
-                if g1 and g2:
-                    added, removed = diff_graphs(g1, g2)
+                loop_phases = count_loop_opts(phases)
 
                 writer.writerow([
                     filename,
                     group.method_name,
-                    parsing_nodes,
-                    final_nodes,
-                    added,
-                    removed
+                    total_phases,
+                    loop_phases
                 ])
 
                 count += 1

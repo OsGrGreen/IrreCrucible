@@ -65,7 +65,7 @@ public class DispatchTests {
 
 
    // Does not work currently with the dispatcher :/
-  //@Benchmark @BenchmarkMode(Mode.Throughput)
+  @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void PeelingStripMinTest1Dispatch(){ 
       PeelingAndLoopStripMining _instance = new SubClass();
@@ -75,7 +75,7 @@ public class DispatchTests {
     }
 
    // Does not currently work with the dispatcher :/
-  //@Benchmark @BenchmarkMode(Mode.Throughput)
+  @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void PeelingStripMinTest2Dispatch(){ 
       PeelingAndLoopStripMining _instance = new SubClass();
@@ -85,7 +85,7 @@ public class DispatchTests {
     }
 
     // Does not work Dispatch
-    //@Benchmark @BenchmarkMode(Mode.Throughput)
+    @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void TestOverunrollingTest1Dispatch(){ 
       for (int i = 0; i < iterations; i++) {
@@ -97,7 +97,7 @@ public class DispatchTests {
 
 
     // Does not work dispatch
-    //@Benchmark @BenchmarkMode(Mode.Throughput)
+    @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void TestOverunrollingTest2Dispatch(){ 
       for (int i = 0; i < iterations; i++) {
@@ -106,7 +106,7 @@ public class DispatchTests {
     }
 
     // Does not work dispatch
-    //@Benchmark @BenchmarkMode(Mode.Throughput)
+    @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void TestOverunrollingTest3Dispatch(){ 
       int[] array = new int[8];
@@ -117,7 +117,7 @@ public class DispatchTests {
 
 
     // Does not work dispatch
-    //@Benchmark @BenchmarkMode(Mode.Throughput)
+    @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void TestOverunrollingTest4Dispatch(){ 
       int[] array = new int[8];
@@ -127,7 +127,7 @@ public class DispatchTests {
     }
 
     // Does not work dispatch
-    //@Benchmark @BenchmarkMode(Mode.Throughput)
+    @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void TestOverunrollingTest5Dispatch(){ 
       int[] array = new int[8];
@@ -136,7 +136,7 @@ public class DispatchTests {
       }
     }
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void testTopLevelCountedLoopDispatch(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -146,7 +146,7 @@ public class DispatchTests {
     }
 
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void testTopLevelCountedLoopWithDomDispatch(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -156,7 +156,7 @@ public class DispatchTests {
     }
 
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void testTopLevelUncountedLoopDispatch(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -166,7 +166,7 @@ public class DispatchTests {
     }
 
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void testTopLevelUncountedLoopWithDomDispatch(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -175,7 +175,7 @@ public class DispatchTests {
       }
     }
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void testOuterLoopWithDomDispatch(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -185,7 +185,7 @@ public class DispatchTests {
     }
 
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void testOuterAndInnerLoopWithDomDispatch(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -195,7 +195,7 @@ public class DispatchTests {
     }
 
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void testOuterLoopWithLocalNonCallSafepointDispatch(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -205,7 +205,7 @@ public class DispatchTests {
     }
 
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void testLoopNeedsToPreserveSafepointDispatch(){ 
       TestRedundantSafepointElimination tt = new TestRedundantSafepointElimination();
@@ -213,7 +213,7 @@ public class DispatchTests {
         tt.testLoopNeedsToPreserveSafepoint(r.nextBoolean()); 
       }
     }
-
+// Does not work for dispatch...
     //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch", "-XX:+CIIrrDebug"})
     public void PeelingStripMinDispatch(){ 
@@ -223,7 +223,7 @@ public class DispatchTests {
       }
     }
 
-
+// Does not work for dispatch...
     //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void TestOverunrollingDispatch(){ 
@@ -233,7 +233,7 @@ public class DispatchTests {
       }
     }
 
-
+// Does not work for dispatch...
     //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void TestRCEAfterUnrollingDispatch(){ 
@@ -243,7 +243,7 @@ public class DispatchTests {
       }
     }
 
-
+// Does not work for dispatch...
     //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void TestUnswitchPredicateCloningDispatch(){ 
@@ -255,7 +255,7 @@ public class DispatchTests {
 
 
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void TestBackEdgeLoadTest5Dispatch(){ 
       for (int i = 0; i < iterations; i++) {
@@ -264,7 +264,7 @@ public class DispatchTests {
     }
 
     // Does not work for dispatch...
-    // @Benchmark @BenchmarkMode(Mode.Throughput)
+    @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void TestBackEdgeLoadTest6Dispatch(){ 
       for (int i = 0; i < iterations; i++) {
@@ -282,7 +282,7 @@ public class DispatchTests {
     }
 
     // Does not work for dispatch...
-    // @Benchmark @BenchmarkMode(Mode.Throughput)
+    @Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void TestBackEdgeLoadTest8Dispatch(){ 
       for (int i = 0; i < iterations; i++) {
@@ -291,7 +291,7 @@ public class DispatchTests {
     }
 
 
-    @Benchmark @BenchmarkMode(Mode.Throughput)
+    //@Benchmark @BenchmarkMode(Mode.Throughput)
     @Fork(value = 1, jvmArgsAppend = {"-XX:+CIDispatch"})
     public void TestBackEdgeLoadTest9Dispatch(){ 
       for (int i = 0; i < iterations; i++) {
